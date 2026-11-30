@@ -4,7 +4,7 @@
 
 Bu depo imzala.net içtihat ve mevzuat arşivini Claude dışındaki yapay zekâ araçlarına bağlayan eklentidir. Aynı içerik birkaç aracın eklenti biçimiyle birlikte durur; her araç kendi dosyasını okur. Claude için ayrı depo: [asimokat/imzala-claude-eklenti](https://github.com/asimokat/imzala-claude-eklenti).
 
-Arşivde 11,6 milyon Türk yargı ve düzenleyici kurul kararı, madde madde yürürlükteki mevzuat, kararlar arası çift yönlü atıf ağı, usul süresi ve tarife/faiz/harç hesaplayıcıları, doktrin künyeleri, Resmî Gazete tam metni, TÜRKPATENT bültenleri, kanun maddesi haritası ve TCMB/TÜİK/GİB verisi bulunur. Yapay zekâ cevabı kendisi yazar; kararın ve kanun maddesinin metnini, künyesini ve resmî kaynak bağlantısını arşivden alır.
+Arşivde 11,6 milyon Türk yargı ve düzenleyici kurul kararı, madde madde yürürlükteki mevzuat, kararlar arası çift yönlü atıf ağı, usul/icra süresi ve 19 modlu hukuk/vergi/aktüerya/infaz hesaplayıcıları, doktrin künyeleri, Resmî Gazete tam metni, TÜRKPATENT bültenleri, kanun maddesi haritası ile TCMB/TÜİK/GİB verisi ve 22 resmî rakam cetveli bulunur. Yapay zekâ cevabı kendisi yazar; kararın ve kanun maddesinin metnini, künyesini ve resmî kaynak bağlantısını arşivden alır.
 
 **English:** [tools, connection and sign-in for any MCP client](#english)
 
@@ -13,9 +13,9 @@ Arşivde 11,6 milyon Türk yargı ve düzenleyici kurul kararı, madde madde yü
 | Parça | Ne yapar |
 |---|---|
 | `plugin.json`, `.antigravity-plugin/plugin.json` | Eklenti tanımları (Agent Plugins / OpenAI / Kiro ve Google Antigravity Marketplace biçimleri). |
-| `mcp.json`, `mcp_config.json`, `gemini-extension.json` | `https://mcp.imzala.net/mcp` adresindeki uzak MCP sunucusuna bağlanır (24 alet). Arşive veri yazılmaz. |
+| `mcp.json`, `mcp_config.json`, `gemini-extension.json` | `https://mcp.imzala.net/mcp` adresindeki uzak MCP sunucusuna bağlanır (24 alet; girişsiz hesaplama kapısı: `https://mcp.imzala.net/hesaplama`). Arşive veri yazılmaz. |
 | `skills/get-started` | İlk bağlantıyı ve ilk soruları anlatır. |
-| `skills/ictihat-arastirma` | Arama yöntemi: kelime ve anlam araması birlikte, karar ve kanun maddesi okunmadan atıf yok, künye doğrulama, çift yönlü atıf ağı ve deterministik süre/tarife hesabı. |
+| `skills/ictihat-arastirma` | Arama yöntemi: kelime ve anlam araması birlikte, karar ve kanun maddesi okunmadan atıf yok, künye doğrulama, çift yönlü atıf ağı ve deterministik süre/hesaplama/infaz motoru. |
 | `skills/dilekce-yazimi` | Dilekçe biçimi ve `md2udf.py` ile UYAP'ın UDF biçimine dönüştürme. |
 | `rules/AGENTS.md` | Her zaman açık kısa çalışma kuralları (Google Antigravity ve Gemini CLI tarafından kullanılır). |
 | `deepseek-harness/` | DeepSeek Harness için yama parçası, kurallar ve kurulum betiği. |
@@ -85,8 +85,8 @@ The server exposes 24 tools. Twenty-three are read-only (`readOnlyHint: true`). 
 | `mevzuat_ara` | Searches Turkish legislation (statutes, decree-laws, presidential decrees, regulations) by title, law number, or topic, returning full title, enactment and Official Gazette dates, and top matching articles. | yes |
 | `mevzuat_icinde_ara` | Searches inside a specific statute or regulation for terms and lists matching articles with snippets. | yes |
 | `mevzuat_getir` | Retrieves the verbatim text of specific article(s) (including provisional, additional, andbis/repeated articles such as `344`, `Ek 1`, `Geçici 2`, or comma-separated `343,344,345`), table of contents, or paged text of a statute or regulation. | yes |
-| `sure_hesapla` | Deterministic procedural deadline calculator under HMK, CMK, İYUK, İİK, and VUK/6183, accounting for electronic service (`UETS +5 days`), judicial recess (`adli tatil`), financial recess (`mali tatil`), weekends, official holidays, and 2024–2035 religious holidays. | yes |
-| `hukuk_hesapla` | Deterministic legal calculator for tiered statutory/commercial/public-receivable interest (`3095`, `6183`, `VUK`), 2026–2027 statutory attorney fee schedule (`AAÜT`), 2026 court/enforcement fees and advance on costs (`HMK gider avansı`), and self-employment receipt (`SMM`) withholding/VAT. | yes |
+| `sure_hesapla` | Deterministic procedural and enforcement deadline calculator under HMK, CMK, İYUK, İİK (`Arts. 62, 78, 89, 106, 168`), and VUK/6183, accounting for electronic service (`UETS +5 days`), judicial recess (`adli tatil`), financial recess (`mali tatil`), suspended days (`duran_gun`), weekends, official holidays, and 2024–2035 religious holidays. | yes |
+| `hukuk_hesapla` | 19-mode deterministic legal & tax calculator: tiered statutory/commercial/public interest (`3095`, `6183`, `VUK`, plus `TBK Art. 100` partial-payment deduction), 2026–2027 attorney fee schedule (`AAÜT`), 2026 mediation fee schedule & deadlines (`AAT` / `HUAK`), labor receivables (`1475 Art. 14` severance, `4857` notice, annual leave, overtime/UBGT), `TRH-2010` actuarial bodily-injury/dependency damages (`aktuerya`), matrimonial property regime (`TMK Arts. 218–241` DAPA/surplus & mortgaged asset ratio), statutory inheritance & reserved shares (`TMK Arts. 495–506` exact fractions), criminal & civil statute of limitations (`TCK Arts. 66–68`, `TBK`, `KTK Art. 109`), enforcement cover sheet (`icra_kapak`), `TBK Art. 344` CPI rent increase (`kira_artis`), 12-month cumulative payroll & employer SSI cost (`bordro`), shareholder/cash `adat` interest, corporate tax & `KKEG` (`kurumlar_vergisi`), 2026 court/enforcement fees, `SMM`, VAT withholding, and Law No. 5275 criminal sentence execution (`infaz`, `infaz_ictima`, `infaz_lehe`). | yes |
 | `karar_atiflari` | Bidirectional decision-to-decision citation graph across the Court of Cassation (`Yargıtay`, `HGK`, `İBK`), Council of State (`Danıştay`), Regional Courts of Appeal (`BAM`), and Constitutional Court (`AYM`): lists both later decisions citing a given decision and earlier decisions it cites. | yes |
 | `benzer_kararlar` | Lists decisions that rest on the same legal grounds as a given decision, or later citing decisions (`atifYapanlar`). | yes |
 | `kurum_karari_ara` | Unified search across 21 regulatory boards and public institutions, including `BTK` (Information and Communication Technologies Authority), `HSK` (Council of Judges and Prosecutors), `TBB`, `Ticaret Sicili Gazetesi` (`TTSG`), Competition Authority, Public Procurement Authority (`KİK`), Data Protection Authority (`KVKK`), `BDDK`, `SPK`, Court of Accounts (`Sayıştay`), Ombudsman (`KDK`), `TİHEK`, Advertising Board, Tax Administration rulings (`GİB`), `SGK`, `MASAK`, `KGK`, and `TÜRMOB`. | yes |
@@ -97,7 +97,7 @@ The server exposes 24 tools. Twenty-three are read-only (`readOnlyHint: true`). 
 | `resmi_gazete_ara` | Full-text search of the Official Gazette of the Republic of Türkiye from 27 June 2000 onward: more than 110,000 documents, including notices. | yes |
 | `turkpatent_bulten_ara` | Searches the official bulletins of the Turkish Patent and Trademark Office (`TÜRKPATENT`): Trademark, Design, Patent/Utility Model, Geographical Indication, and Public Notification bulletins, returning publication dates, statutory objection deadlines under Industrial Property Code No. 6769 (`SMK`), full-text matches, and official PDF links. | yes |
 | `hukuk_gundemi` | Legislative agenda: bills before the Turkish Parliament with their status, recent amendments published in the Official Gazette and legal-press headlines, each in the source's own words. | yes |
-| `veri_getir` | Official figures used in legal calculations: the central bank's advance and rediscount interest rates, price indices (consumer, producer, construction and services), exchange rates for 43 currencies, tax calendar, VAT rates, public late-payment/deferral rate history, and TÜRKPATENT bulletin deadlines, with the source named. | yes |
+| `veri_getir` | Official figures used in legal calculations: the central bank's advance and rediscount interest rates, price indices (consumer, producer, construction and services), exchange rates for 43 currencies, tax calendar, VAT rates, public late-payment/deferral rate history, 22 official statutory threshold/rate tables (`cetvel`: severance cap, minimum wage, social security bases, administrative fines, revaluation rate, etc.), and TÜRKPATENT bulletin deadlines, with the source named. | yes |
 | `hukuk_rehberi` | Zero-quota methodology and formatting guide covering Turkish case-law research, legislation lookup, deadline/fee calculation, petition drafting, and UYAP `.udf` XML specification. | yes |
 | `abonelik_karti` | Returns the signed-in account's plan, remaining quota, and renewal dates (zero quota cost). | yes |
 | `arastirma_baslat` | Starts a deep-research job for a broad legal question and returns a job ID. The report is usually ready in about 4 minutes and ties every claim to a verified citation and a verbatim quote. | **no**: starts a job and uses quota |
@@ -105,7 +105,8 @@ The server exposes 24 tools. Twenty-three are read-only (`readOnlyHint: true`). 
 
 ### Connecting from any MCP client
 
-- Endpoint: `https://mcp.imzala.net/mcp`
+- Endpoint: `https://mcp.imzala.net/mcp` (full 24-tool archive, OAuth 2.1 / Bearer key)
+- Zero-auth public calculator endpoint: `https://mcp.imzala.net/hesaplama` (exposes `sure_hesapla` and 19-mode `hukuk_hesapla` with no sign-in required)
 - Transport: Streamable HTTP
 - Authorization: OAuth 2.1 with sign-in by e-mail code, or a personal API key sent as a Bearer token
 - MCP Registry name: `net.imzala/ictihat`

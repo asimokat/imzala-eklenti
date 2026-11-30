@@ -5,7 +5,7 @@ description: imzala.net içtihat ve mevzuat arşivine ilk kez bağlanan kullanı
 
 # imzala.net ile başlarken
 
-imzala.net, Türk yargı ve düzenleyici kurul kararları ile yürürlükteki mevzuatı bir araya getiren bir hukuk arşividir: Yargıtay, Danıştay, Hukuk ve Ceza Genel Kurulları, İçtihadı Birleştirme, Anayasa Mahkemesi, AİHM, Sayıştay, KİK, KDK, Rekabet, TİHEK, KVKK, SPK, BDDK, BTK, HSK, TBB, Ticaret Sicili Gazetesi, Uyuşmazlık Mahkemesi, bölge adliye ve yerel mahkemeler, GİB özelgeleri. Ayrıca madde madde mevzuat, kararlar arası çift yönlü atıf ağı, usul süresi ve tarife/faiz/harç hesaplayıcıları, Resmî Gazete tam metni, TÜRKPATENT bültenleri, kanun maddesi haritası, doktrin künyeleri ve TCMB/TÜİK/GİB verisi içerir.
+imzala.net, Türk yargı ve düzenleyici kurul kararları ile yürürlükteki mevzuatı bir araya getiren bir hukuk arşividir: Yargıtay, Danıştay, Hukuk ve Ceza Genel Kurulları, İçtihadı Birleştirme, Anayasa Mahkemesi, AİHM, Sayıştay, KİK, KDK, Rekabet, TİHEK, KVKK, SPK, BDDK, BTK, HSK, TBB, Ticaret Sicili Gazetesi, Uyuşmazlık Mahkemesi, bölge adliye ve yerel mahkemeler, GİB özelgeleri. Ayrıca madde madde mevzuat, kararlar arası çift yönlü atıf ağı, usul/icra süresi ve 19 modlu hukuk/vergi/aktüerya/infaz hesaplayıcıları, Resmî Gazete tam metni, TÜRKPATENT bültenleri, kanun maddesi haritası, doktrin künyeleri ile TCMB/TÜİK/GİB verisi ve 22 resmî rakam cetveli içerir.
 
 ## İlk bağlantı
 
