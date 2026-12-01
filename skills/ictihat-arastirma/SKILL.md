@@ -32,8 +32,6 @@ Aşağıdaki aletler görünmüyorsa kullanıcıdan imzala bağlantısını kurm
 | `ictihat_semantik` | Olayı doğal cümleyle anlatarak anlam araması. |
 | `karar_getir` | Bir kararın (veya açık erişim `CC BY` / `CC0` makalenin) metni: `hukum`, `kesit` ya da `tam`. |
 | `kunye_dogrula` | Esas ve karar numarasıyla "bu karar gerçekten var mı" kontrolü (kotasız). |
-| `alinti_dogrula` | Tırnak içi alıntının karar metninde kelime kelime geçip geçmediğini ve çoğunluk gerekçesi mi yoksa karşı oy mu olduğunu denetleme (kotasız). |
-| `metinden_atif_denetle` | Dilekçe, layiha veya mütalaa metnindeki tüm karar künyelerini, alıntıları ve kanun atıflarını tek seferde toplu denetleme (kotasız). |
 | `alinti_dogrula` | Tırnak içi alıntının karar metninde kelime kelime birebir geçip geçmediği ve karşı oy (`muhalefet şerhi`) tuzağı kontrolü (kotasız). |
 | `metinden_atif_denetle` | Dilekçe, karşı yan layihası veya mütalaa metnindeki tüm karar künyelerini, tırnak içi alıntıları ve kanun maddelerini tek seferde toplu denetler; sorunlu atıflar için mahkeme itiraz taslağı üretir (kotasız). |
 | `mevzuat_ara` | Kanun, KHK, CBK ve yönetmelikleri ad, numara veya konuyla tam başlık ve RG/kabul tarihiyle bulmak için. |
