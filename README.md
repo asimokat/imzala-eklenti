@@ -114,6 +114,7 @@ The server exposes 26 tools. Twenty-five are read-only (`readOnlyHint: true`). `
 - Authorization: OAuth 2.1 with sign-in by e-mail code, or a personal API key sent as a Bearer token
 - MCP Registry name: `net.imzala/ictihat`
 - Glama connector: [![imzala.net MCP connector](https://glama.ai/mcp/connectors/net.imzala/ictihat/badges/score.svg)](https://glama.ai/mcp/connectors/net.imzala/ictihat)
+- Product Hunt: [![imzala.net on Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1332561&theme=neutral)](https://www.producthunt.com/products/imzala-net?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-imzala-net)
 
 Clients that support remote servers and OAuth need only the URL; they start the sign-in on first use. The configuration format depends on the client. A common form:
 
