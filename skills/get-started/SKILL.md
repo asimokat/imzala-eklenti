@@ -16,6 +16,8 @@ Bağlayıcı ilk kullanıldığında imzala.net giriş sayfası açılır. Kulla
 - "Belirsiz alacak davasında ıslah konusunda Yargıtay ne diyor?"
 - "TBK 344. maddenin güncel metnini getir ve kira tespiti emsallerini bul."
 - "Yargıtay 3. HD 2023/1532 E. 2024/250 K. kararı gerçekten var mı, sonradan hangi kararlar atıf yapmış?"
+- "Karşı tarafın dilekçesindeki tüm karar künyelerini ve tırnak içi alıntıları doğrula; karşı oydan alınmış veya uydurma olanları işaretle."
+- "500.000 TL 131 ortaklardan alacaklar bakiyesi için 2026 yılı adat faizini ve KDV'sini hesapla."
 
 ## Nasıl çalışılır
 
