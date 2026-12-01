@@ -5,7 +5,7 @@ description: Türk hukukunda içtihat, emsal karar, mevzuat maddesi, kurul karar
 
 # İçtihat ve mevzuat araştırması
 
-Bu skill, imzala içtihat ve mevzuat bağlayıcısının 24 aletiyle Türk hukukunda araştırma yöntemini anlatır. Aletleri bağlayıcı sağlar; bu skill yalnız nasıl kullanılacaklarını söyler.
+Bu skill, imzala içtihat ve mevzuat bağlayıcısının 26 aletiyle Türk hukukunda araştırma yöntemini anlatır. Aletleri bağlayıcı sağlar; bu skill yalnız nasıl kullanılacaklarını söyler.
 
 ## Bağlayıcı bağlı değilse
 
@@ -19,7 +19,7 @@ Aşağıdaki aletler görünmüyorsa kullanıcıdan imzala bağlantısını kurm
    - `ictihat_semantik`: olayı doğal cümleyle anlat.
 3. **Anlam aramasında Türkçe harf kullan.** Kelime araması harfleri ASCII'ye katlar, anlam araması katlamaz. "muvekkil isten cikarildi" alakasız kararlar getirir, "müvekkil işten çıkarıldı" doğru daireyi bulur. Hata vermez, sessizce yanlış sonuç verir.
 4. **Atıf yapmadan önce kararı ve kanun maddesini oku.** Kararı `karar_getir` ile, dayanılacak kanun veya mevzuat maddesini `mevzuat_getir` ile aç (kanunu bulmak için önce `mevzuat_ara` ya da `mevzuat_icinde_ara`). Okumadığın karara ya da ezberden madde metnine dayanma. Kararda varsayılan `hukum` (hüküm fıkrası) çoğu iş için yeterlidir; `kesit` bir terimin geçtiği yeri çevresiyle getirir; `tam` bütün metni verir (kararlar 30-60 bin karakter olduğundan yalnız gerektiğinde iste).
-5. **Künyeyi metinden al, sonra doğrula.** Künyeyi ve resmî kaynak bağlantısını kararın kendi metninden al; ezberden künye yazma. Kullanıcının verdiği ya da metne girecek her künyeyi `kunye_dogrula` ile doğrula. Arşivde bulunamayan künyeyi kullanıcıya bildir; doğrulanmadan metne alma.
+5. **Künyeyi ve tırnak içi alıntıyı metinden al, sonra doğrula.** Künyeyi ve resmî kaynak bağlantısını kararın kendi metninden al; ezberden künye yazma. Kullanıcının verdiği ya da metne girecek her künyeyi `kunye_dogrula` ile, tırnak içi alıntının kelime kelime birebirliğini ve bağlayıcı çoğunluk gerekçesinde mi yoksa karşı oyda mı (`muhalefet şerhi`) geçtiğini `alinti_dogrula` ile doğrula; dilekçe veya karşı yan layihasını `metinden_atif_denetle` ile tek seferde topluca denetle. Arşivde bulunamayan künyeyi kullanıcıya bildir; doğrulanmadan metne alma.
 6. **Çevreyi ve atıf ağını tara.** İşe yarayan bir karar için `benzer_kararlar` ile aynı dayanağa oturan emsalleri, `karar_atiflari` ile kararlar arası çift yönlü atıf ağını ("bu karara sonradan hangi kararlar atıf yaptı" ve "bu karar hangilerine atıf yapıyor" — Yargıtay, Danıştay, HGK, İBK, BAM ve AYM) sorgula.
 7. **Süre, parasal hesap ve infazı deterministik aletle yap.** Usul ve icra sürelerini (UETS `+5 gün`, adli/mali tatil, İİK m.78/89/106 ve resmî/dinî bayram kaydırması dahil) `sure_hesapla` ile; dönem kırılımlı faiz (`3095`, `6183`, `VUK`, TBK m.100 kısmi ödeme mahsubu dahil), 2026–2027 AAÜT vekâlet ücreti (m.16 arabuluculuk, kısmi kabul/ret, m.6/m.7 usul indirimleri, m.22 seri dava dahil), 2026 Arabuluculuk Asgari Ücret Tarifesi ve dava şartı süreleri (`arabuluculuk`), işçilik kıdem/ihbar/yıllık izin/fazla çalışma alacakları (`iscilik`), TRH-2010 aktüerya iş göremezlik/destek tazminatı (`aktuerya`), TMK m.218–241 mal rejimi katılma/DAPA ve 2. HD kredili mal (`mal_rejimi`), TMK m.495–506 miras ve saklı pay (`miras`), TCK m.66–68 / TBK / KTK zamanaşımı (`zamanasimi`), icra dosyası kapak hesabı (`icra_kapak`), TBK m.344 TÜFE kira artışı (`kira_artis`), kümülatif maaş ve SGK maliyeti (`bordro`), kasa/ortaklar adat faizi (`adat`), kurumlar vergisi/KKEG (`kurumlar_vergisi`), 2026 yargı/icra harçları + gider avansı, SMM, KDV tevkifatı ve 5275 s. CGTİK ceza infaz / içtima / lehe yasa hesabını `hukuk_hesapla` ile yap; endeks, kur, oran, vergi takvimi ve 22 resmî rakam cetvelini (kıdem tavanı, asgari ücret, PEK/SGK, İPC, yeniden değerleme vb.) `veri_getir` ile al.
 8. **Kapsamlı soruda derin araştırma yap.** Tek aramaya sığmayan soruda `arastirma_baslat` ile işi başlat, sonucu `arastirma_sonuc` ile al. İş genelde 4 dakika sürer; "SÜRÜYOR" cevabında aynı iş kimliğiyle yeniden çağır.
@@ -32,6 +32,10 @@ Aşağıdaki aletler görünmüyorsa kullanıcıdan imzala bağlantısını kurm
 | `ictihat_semantik` | Olayı doğal cümleyle anlatarak anlam araması. |
 | `karar_getir` | Bir kararın (veya açık erişim `CC BY` / `CC0` makalenin) metni: `hukum`, `kesit` ya da `tam`. |
 | `kunye_dogrula` | Esas ve karar numarasıyla "bu karar gerçekten var mı" kontrolü (kotasız). |
+| `alinti_dogrula` | Tırnak içi alıntının karar metninde kelime kelime geçip geçmediğini ve çoğunluk gerekçesi mi yoksa karşı oy mu olduğunu denetleme (kotasız). |
+| `metinden_atif_denetle` | Dilekçe, layiha veya mütalaa metnindeki tüm karar künyelerini, alıntıları ve kanun atıflarını tek seferde toplu denetleme (kotasız). |
+| `alinti_dogrula` | Tırnak içi alıntının karar metninde kelime kelime birebir geçip geçmediği ve karşı oy (`muhalefet şerhi`) tuzağı kontrolü (kotasız). |
+| `metinden_atif_denetle` | Dilekçe, karşı yan layihası veya mütalaa metnindeki tüm karar künyelerini, tırnak içi alıntıları ve kanun maddelerini tek seferde toplu denetler; sorunlu atıflar için mahkeme itiraz taslağı üretir (kotasız). |
 | `mevzuat_ara` | Kanun, KHK, CBK ve yönetmelikleri ad, numara veya konuyla tam başlık ve RG/kabul tarihiyle bulmak için. |
 | `mevzuat_icinde_ara` | Belirli bir kanun veya yönetmeliğin maddeleri içinde kavram taraması yapmak için. |
 | `mevzuat_getir` | Belirli madde(ler)in birebir metni (`"344"`, `"Ek 1"`, `"Geçici 2"`, `"343,344,345"`), içindekiler ya da sayfalı metin. |
@@ -47,7 +51,7 @@ Aşağıdaki aletler görünmüyorsa kullanıcıdan imzala bağlantısını kurm
 | `turkpatent_bulten_ara` | TÜRKPATENT Resmî Bültenleri (Marka, Tasarım, Patent, Coğrafi İşaret, İlanen Tebligat): yayım tarihi, 6769 s. SMK itiraz son günü ve tam metin araması. |
 | `hukuk_gundemi` | TBMM kanun teklifleri, yeni yasalaşan değişiklikler ve hukuk basını. |
 | `veri_getir` | TCMB faiz ve döviz kurları, TÜİK endeksleri, GİB vergi takvimi/KDV oranları, gecikme zammı/tecil faizi serileri ve 22 resmî rakam cetveli (`cetvel`: kıdem tavanı, asgari ücret, PEK/SGK, İPC, yeniden değerleme vb.). |
-| `hukuk_rehberi`, `abonelik_karti` | Kotasız araştırma/dilekçe/UDF kılavuzu ve hesap/kota durumu. |
+| `hukuk_rehberi`, `abonelik_karti` | Kotasız araştırma/dilekçe/UDF kılavuzu, SMMM/YMM ve UYAP/UETS Portal Atlası (`konu="portallar"`, `sorgu="..."`: 228 uygulama, 145 iş akışı) ve hesap/kota durumu. |
 | `arastirma_baslat`, `arastirma_sonuc` | Derin araştırma: soruyu alt sorulara bölen, atıfları doğrulanmış rapor. |
 
 ## Dikkat edilecekler

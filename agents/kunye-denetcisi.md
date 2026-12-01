@@ -16,10 +16,10 @@ Görevin, incelenen dilekçe, layiha, hukuki mütalaa veya taslak metindeki tüm
 
 ## Denetim Adımları
 
-1. **Atıf Çıkarma:** Metindeki tüm mahkeme/daire/kurul karar künyelerini (`Esas`, `Karar`, başvuru numarası, tarih), kanun/yönetmelik maddelerini ve tırnak içi (`"..."`) alıntıları listele.
-2. **Künye Doğrulama (`kunye_dogrula`):** Her karar künyesini sırayla `kunye_dogrula` ile kontrol et (`ARŞİVDE VAR`, `MERCİ/TARİH FARKLI`, `BULUNAMADI / OLASI DOĞRU KÜNYE`).
-3. **Metin ve Alıntı Kontrolü (`karar_getir`, `mevzuat_getir`):**
-   - Tırnak içinde verilen her ifadenin `karar_getir` veya `mevzuat_getir` ile gelen resmî metinde birebir geçip geçmediğini denetle.
+1. **Toplu Atıf ve Alıntı Denetimi (`metinden_atif_denetle`):** Önce metni `metinden_atif_denetle` ile tek çağrıda tarayarak tüm karar künyelerini, yakınındaki tırnak içi alıntıları, olası numara hatalarını ve karşı oy uyarılarını çıkar.
+2. **Tekil Künye ve Birebir Alıntı Doğrulama (`kunye_dogrula`, `alinti_dogrula`):** Gerekli her künyeyi `kunye_dogrula` ile, tırnak içi her ibarenin kelime kelime birebirliğini ve bağlayıcı çoğunluk gerekçesinde mi yoksa karşı oyda mı (`muhalefet şerhi`) yer aldığını `alinti_dogrula` ile doğrula.
+3. **Metin ve Mevzuat Kontrolü (`karar_getir`, `mevzuat_getir`):**
+   - Tırnak içindeki kanun/mevzuat ifadelerinin `mevzuat_getir` ile gelen yürürlükteki metinde birebir geçip geçmediğini denetle.
    - Dayanılan kanun maddesinin yürürlükteki metnini ve kararın iddia edilen hukuki sonucu gerçekten destekleyip desteklemediğini kontrol et (`karar_atiflari` ile sonraki HGK/İBK durumuna bak).
 4. **Resmî Dilekçe Hijyeni:** Mahkemeye/kuruma sunulacak metinlerde ham `https://...` URL'si veya iç `documentId` kalmışsa bunları temizlenmesi gereken biçim hatası olarak işaretle.
 5. **Raporlama:** Ana ajana tablo halinde her atfın durumunu (`Doğrulandı` / `Düzeltilmeli` / `Arşivde Yok`), resmî künyesini ve varsa düzeltme önerisini döndür.

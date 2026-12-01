@@ -13,7 +13,7 @@ Arşivde 11,6 milyon Türk yargı ve düzenleyici kurul kararı, madde madde yü
 | Parça | Ne yapar |
 |---|---|
 | `plugin.json`, `.antigravity-plugin/plugin.json` | Eklenti tanımları (Agent Plugins / OpenAI / Kiro ve Google Antigravity Marketplace biçimleri). |
-| `mcp.json`, `mcp_config.json`, `gemini-extension.json` | `https://mcp.imzala.net/mcp` adresindeki uzak MCP sunucusuna bağlanır (24 alet; girişsiz hesaplama kapısı: `https://mcp.imzala.net/hesaplama`). Arşive veri yazılmaz. |
+| `mcp.json`, `mcp_config.json`, `gemini-extension.json` | `https://mcp.imzala.net/mcp` adresindeki uzak MCP sunucusuna bağlanır (26 alet; girişsiz hesaplama kapısı: `https://mcp.imzala.net/hesaplama`). Arşive veri yazılmaz. |
 | `skills/get-started` | İlk bağlantıyı ve ilk soruları anlatır. |
 | `skills/ictihat-arastirma` | Arama yöntemi: kelime ve anlam araması birlikte, karar ve kanun maddesi okunmadan atıf yok, künye doğrulama, çift yönlü atıf ağı ve deterministik süre/hesaplama/infaz motoru. |
 | `skills/dilekce-yazimi` | Dilekçe biçimi ve `md2udf.py` ile UYAP'ın UDF biçimine dönüştürme. |
@@ -70,12 +70,12 @@ Sorular ve sorun bildirimi için: [imzala.net/yardim](https://imzala.net/yardim)
 
 ## English
 
-This plugin connects AI tools to the imzala.net Turkish case-law and legislation archive, updated daily, through a remote MCP server at `https://mcp.imzala.net/mcp` (24 tools; nothing is written to the archive). The same content ships in several formats side by side: Agent Plugins (`plugin.json`, `mcp.json`, `skills/`), Google Antigravity (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/AGENTS.md`), Gemini CLI (`gemini-extension.json`, `rules/AGENTS.md`) and DeepSeek Harness (`deepseek-harness/`: a `cordis.patch.yml` fragment that connects with a personal API key, plus an installer script). It includes a research-method skill, a Turkish petition-writing skill with a Markdown-to-UDF converter (standard-library Python, no network access) and an onboarding skill. Sign-in is by e-mail code (OAuth 2.1 with dynamic client registration and client ID metadata documents); tools without OAuth can use a personal API key as a Bearer token. The service is paid and starts with a 14-day trial. The content is in Turkish.
+This plugin connects AI tools to the imzala.net Turkish case-law and legislation archive, updated daily, through a remote MCP server at `https://mcp.imzala.net/mcp` (26 tools; nothing is written to the archive). The same content ships in several formats side by side: Agent Plugins (`plugin.json`, `mcp.json`, `skills/`), Google Antigravity (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/AGENTS.md`), Gemini CLI (`gemini-extension.json`, `rules/AGENTS.md`) and DeepSeek Harness (`deepseek-harness/`: a `cordis.patch.yml` fragment that connects with a personal API key, plus an installer script). It includes a research-method skill, a Turkish petition-writing skill with a Markdown-to-UDF converter (standard-library Python, no network access) and an onboarding skill. Sign-in is by e-mail code (OAuth 2.1 with dynamic client registration and client ID metadata documents); tools without OAuth can use a personal API key as a Bearer token. The service is paid and starts with a 14-day trial. The content is in Turkish.
 
 <!-- Bu bölüm asimokat/imzala-claude-eklenti README'sindeki İngilizce bölümle aynıdır; ikisi birlikte güncellenir. -->
 ### Tools
 
-The server exposes 24 tools. Twenty-three are read-only (`readOnlyHint: true`). `arastirma_baslat` is not read-only: each call starts a deep-research job and uses 10 units of the account's monthly quota. It deletes or changes nothing, and no tool writes to the archive. Tool descriptions and parameters are in Turkish.
+The server exposes 26 tools. Twenty-five are read-only (`readOnlyHint: true`). `arastirma_baslat` is not read-only: each call starts a deep-research job and uses 10 units of the account's monthly quota. It deletes or changes nothing, and no tool writes to the archive. Tool descriptions and parameters are in Turkish.
 
 | Tool | What it does | Read-only |
 |---|---|---|
@@ -83,6 +83,10 @@ The server exposes 24 tools. Twenty-three are read-only (`readOnlyHint: true`). 
 | `ictihat_semantik` | Semantic search: takes a plain-language sentence and finds decisions close in meaning even when the words differ (vector index of 28.7 million passages). | yes |
 | `karar_getir` | Returns a decision (or open-access `CC BY` / `CC0` article) by document ID: the operative part (default), the passage around a given term, or the full text in pages, headed by the citation and the official source link. | yes |
 | `kunye_dogrula` | Checks whether a citation exists (zero quota cost). From the docket and/or decision number it returns the real court, date, outcome and source link, flags a court or date that does not match, and lists near matches when the citation is not found. | yes |
+| `alinti_dogrula` | Deterministically verifies whether a quoted passage appears verbatim in a decision, handles `...` ellipses and `[bracketed]` notes, shows word-level diffs on altered quotes, and warns when a quote comes from a non-binding dissenting opinion (`karşı oy`) rather than the majority reasoning (zero quota cost). | yes |
+| `metinden_atif_denetle` | Batch-audits a full petition, brief, or legal opinion in a single call, extracting and verifying all court citations, nearby verbatim quotes, and statute article references (zero quota cost). | yes |
+| `alinti_dogrula` | Deterministically verifies whether a quoted sentence appears word-for-word in the target decision (`...` ellipses and `[...]` brackets supported), highlights any added/omitted words, and flags whether the quote sits in the binding majority reasoning/holding or in a non-binding dissenting opinion (`karşı oy` / `muhalefet şerhi`) (zero quota cost). | yes |
+| `metinden_atif_denetle` | Bulk-audits an entire petition, brief, expert report, or legal memo (up to 50,000 chars) in a single call: extracts all case citations, surrounding verbatim quotes, and statute references; checks existence, court/date match, verbatim accuracy, and dissenting-opinion traps; and drafts court-ready objection language for defective citations (zero quota cost). | yes |
 | `mevzuat_ara` | Searches Turkish legislation (statutes, decree-laws, presidential decrees, regulations) by title, law number, or topic, returning full title, enactment and Official Gazette dates, and top matching articles. | yes |
 | `mevzuat_icinde_ara` | Searches inside a specific statute or regulation for terms and lists matching articles with snippets. | yes |
 | `mevzuat_getir` | Retrieves the verbatim text of specific article(s) (including provisional, additional, andbis/repeated articles such as `344`, `Ek 1`, `Geçici 2`, or comma-separated `343,344,345`), table of contents, or paged text of a statute or regulation. | yes |
@@ -99,14 +103,14 @@ The server exposes 24 tools. Twenty-three are read-only (`readOnlyHint: true`). 
 | `turkpatent_bulten_ara` | Searches the official bulletins of the Turkish Patent and Trademark Office (`TÜRKPATENT`): Trademark, Design, Patent/Utility Model, Geographical Indication, and Public Notification bulletins, returning publication dates, statutory objection deadlines under Industrial Property Code No. 6769 (`SMK`), full-text matches, and official PDF links. | yes |
 | `hukuk_gundemi` | Legislative agenda: bills before the Turkish Parliament with their status, recent amendments published in the Official Gazette and legal-press headlines, each in the source's own words. | yes |
 | `veri_getir` | Official figures used in legal calculations: the central bank's advance and rediscount interest rates, price indices (consumer, producer, construction and services), exchange rates for 43 currencies, tax calendar, VAT rates, public late-payment/deferral rate history, 22 official statutory threshold/rate tables (`cetvel`: severance cap, minimum wage, social security bases, administrative fines, revaluation rate, etc.), and TÜRKPATENT bulletin deadlines, with the source named. | yes |
-| `hukuk_rehberi` | Zero-quota methodology and formatting guide covering Turkish case-law research, legislation lookup, deadline/fee calculation, petition drafting, and UYAP `.udf` XML specification. | yes |
+| `hukuk_rehberi` | Zero-quota methodology and formatting guide covering Turkish case-law research, legislation lookup, deadline/fee calculation, petition drafting, UYAP `.udf` XML specification, and the 228-app / 145-workflow SMMM/YMM & UYAP Portal Atlas (`konu="portallar"`). | yes |
 | `abonelik_karti` | Returns the signed-in account's plan, remaining quota, and renewal dates (zero quota cost). | yes |
 | `arastirma_baslat` | Starts a deep-research job for a broad legal question and returns a job ID. The report is usually ready in about 4 minutes and ties every claim to a verified citation and a verbatim quote. | **no**: starts a job and uses quota |
 | `arastirma_sonuc` | Returns the report of a deep-research job by its job ID. While the job is still running, it waits up to 40 seconds and then returns the progress. | yes |
 
 ### Connecting from any MCP client
 
-- Endpoint: `https://mcp.imzala.net/mcp` (full 24-tool archive, OAuth 2.1 / Bearer key)
+- Endpoint: `https://mcp.imzala.net/mcp` (full 26-tool archive, OAuth 2.1 / Bearer key)
 - Zero-auth public calculator endpoint: `https://mcp.imzala.net/hesaplama` (exposes `sure_hesapla` and 19-mode `hukuk_hesapla` with no sign-in required)
 - Transport: Streamable HTTP
 - Authorization: OAuth 2.1 with sign-in by e-mail code, or a personal API key sent as a Bearer token
