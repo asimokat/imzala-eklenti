@@ -17,6 +17,7 @@ Arşivde 11,6 milyon Türk yargı ve düzenleyici kurul kararı, madde madde yü
 | `skills/get-started` | İlk bağlantıyı ve ilk soruları anlatır. |
 | `skills/ictihat-arastirma` | Arama yöntemi: kelime ve anlam araması birlikte, karar ve kanun maddesi okunmadan atıf yok, künye doğrulama, çift yönlü atıf ağı ve deterministik süre/hesaplama/infaz motoru. |
 | `skills/dilekce-yazimi` | Dilekçe biçimi ve `md2udf.py` ile UYAP'ın UDF biçimine dönüştürme. |
+| `agents/kunye-denetcisi.md`, `agents/ictihat-arastirmacisi.md` | Salt okunur künye/alıntı denetçisi ve izole içtihat araştırma alt-ajanları (Google Antigravity). |
 | `rules/AGENTS.md` | Her zaman açık kısa çalışma kuralları (Google Antigravity ve Gemini CLI tarafından kullanılır). |
 | `deepseek-harness/` | DeepSeek Harness için yama parçası, kurallar ve kurulum betiği. |
 
