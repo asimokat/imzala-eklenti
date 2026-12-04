@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imzala",
   "displayName": "imzala.net İçtihat Arşivi",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Turkish case-law & legislation engine (Türk içtihat ve mevzuat arşivi, updated daily): 11.6M Yargıtay, Danıştay, AYM & board decisions, citation & verbatim quote verification, 19-mode legal/tax calculator, and UYAP UDF drafting.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
