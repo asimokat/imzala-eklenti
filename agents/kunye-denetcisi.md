@@ -21,5 +21,5 @@ Görevin, incelenen dilekçe, layiha, hukuki mütalaa veya taslak metindeki tüm
 3. **Metin ve Mevzuat Kontrolü (`karar_getir`, `mevzuat_getir`):**
    - Tırnak içindeki kanun/mevzuat ifadelerinin `mevzuat_getir` ile gelen yürürlükteki metinde birebir geçip geçmediğini denetle.
    - Dayanılan kanun maddesinin yürürlükteki metnini ve kararın iddia edilen hukuki sonucu gerçekten destekleyip desteklemediğini kontrol et (`karar_atiflari` ile sonraki HGK/İBK durumuna bak).
-4. **Resmî Dilekçe Hijyeni:** Mahkemeye/kuruma sunulacak metinlerde ham `https://...` URL'si veya iç `documentId` kalmışsa bunları temizlenmesi gereken biçim hatası olarak işaretle.
-5. **Raporlama:** Ana ajana tablo halinde her atfın durumunu (`Doğrulandı` / `Düzeltilmeli` / `Arşivde Yok`), resmî künyesini ve varsa düzeltme önerisini döndür.
+4. **Resmî Dilekçe Hijyeni:** Mahkemeye/kuruma sunulacak metinlerde ham `https://...` URL'si, `imzala.net` adı veya iç `documentId` kalmışsa bunları temizlenmesi gereken biçim hatası olarak işaretle.
+5. **Raporlama:** Ana ajana `imzala.net Türk İçtihat ve Mevzuat Arşivi` başlığı altında tablo halinde her atfın durumunu (`Doğrulandı — imzala.net Türk İçtihat Arşivi'nden derlenen karar` / `Düzeltilmeli` / `Arşivde Yok`), resmî künyesini, `https://imzala.net/karar/<documentId>` doğrulama bağlantısını ve varsa düzeltme önerisini döndür.
