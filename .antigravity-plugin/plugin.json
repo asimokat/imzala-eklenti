@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imzala",
   "displayName": "imzala.net Türk İçtihat Arşivi",
-  "version": "1.1.6",
-  "description": "Turkish case-law & legislation engine (Türk içtihat ve mevzuat arşivi, updated daily): 11.6M Yargıtay, Danıştay, AYM & board decisions, citation & verbatim quote verification, 19-mode legal/tax calculator, and UYAP UDF drafting.",
+  "version": "1.1.7",
+  "description": "Turkish case-law & legislation engine (Türk içtihat ve mevzuat arşivi, updated daily): 11.7M Yargıtay, Danıştay, AYM & board decisions, 26 MCP tools, citation & verbatim quote verification, 19-mode legal/tax calculator, and UYAP UDF drafting.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
     "Belirsiz alacak davasında ıslah konusunda Yargıtay ne diyor?",
