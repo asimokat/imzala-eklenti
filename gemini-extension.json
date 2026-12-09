@@ -1,7 +1,7 @@
 {
   "name": "imzala",
-  "version": "1.1.7",
-  "description": "GÜNLÜK GÜNCELLENİR, HEP TAZE. imzala.net Türk içtihat ve mevzuat arşivi: karar ve madde metni, atıf ağı, süre/faiz hesabı, künye doğrulama, dilekçe yazımı.",
+  "version": "1.1.8",
+  "description": "GÜNLÜK GÜNCELLENİR, HEP TAZE. imzala.net Türk hukuk, içtihat, kanun, mevzuat, sözleşme, arabuluculuk ve mali müşavir vergi/özelge arşivi: 11,7M karar ve madde metni, künye/alıntı denetimi, fatura/KDV mutabakat, süre/faiz hesabı ve UDF dilekçe.",
   "mcpServers": {
     "imzala": {
       "httpUrl": "https://mcp.imzala.net/mcp"

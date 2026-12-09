@@ -1,11 +1,11 @@
 # Smithery / Arcade Remote Streamable HTTP MCP Manifest — imzala.net
 runtime: remote
 name: net.imzala/ictihat
-displayName: imzala.net Hukuk ve Mevzuat (Turkish Case Law & Legislation)
+displayName: imzala.net Hukuk, Mevzuat & Vergi (Turkish Law, Mediation & Tax)
 description: >-
-  Daily-updated Turkish case-law & legislation engine: 11.7M Yargitay, Danistay,
-  AYM & regulatory board decisions, 26 MCP tools, citation & verbatim quote verification
-  (with dissenting-opinion trap detection), and 19-mode deterministic legal/tax calculators.
+  Daily-updated Turkish legal, contract, mediation & CPA tax/accounting engine:
+  11.7M Yargitay, Danistay, AYM & GIB tax ruling decisions, 26 MCP tools,
+  citation & verbatim quote verification, VAT reconciliation, and 19-mode legal/tax calculators.
 homepage: https://imzala.net/yapay-zeka
 remote:
   type: streamable-http
