@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imzala",
   "displayName": "imzala: Hukuk, Karar & Kanun",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Turkish legal, case-law, contract, KVKK, corporate, labor, mediation, IP, tax & litigation engine (Türk hukuk, içtihat, kanun, mevzuat, sözleşme, şirketler, M&A, KVKK, iş, arabuluculuk, icra, ceza, infaz, boşanma, miras, idare, vergi, tüketici, sigorta, aktüerya, marka, patent, dilekçe, mütalaa arşivi): 11.7M Yargıtay, Danıştay, AYM & board decisions, 26 MCP tools, 16 skills, citation & quote audit, 19-mode calculator & UYAP UDF.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
