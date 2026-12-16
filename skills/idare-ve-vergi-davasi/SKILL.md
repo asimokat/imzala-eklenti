@@ -3,7 +3,7 @@ name: idare-ve-vergi-davasi
 description: "2577 sayılı İYUK kapsamında idari işlemin iptali ve tam yargı davaları, İYUK m.10-11-13 üst makam başvuru ve süre durması, İYUK m.27 yürütmenin durdurulması, kamu ihale (KİK) şikâyet/itirazen şikâyet, vergi/ceza ihbarnamesi iptali ve GİB özelgeleri, imar/kamulaştırma, memur disiplin ve Anayasa Mahkemesi (AYM) bireysel başvuru süreçlerini imzala arşiviyle yürütür."
 ---
 
-# imzala İdare Hukuku, Vergi Yargısı, KİK ve AYM Bireysel Başvuru (`/imzala:idare-ve-vergi-davasi`)
+# imzala.net İdare Hukuku, Vergi Yargısı, KİK ve AYM Bireysel Başvuru
 
 Bu skill, idare ve vergi mahkemeleri ile Danıştay, Kamu İhale Kurulu (`KİK`) ve Anayasa Mahkemesi (`AYM`) önündeki uyuşmazlıklarda hak düşürücü süre hesabını, kurul/özelge taramasını ve dilekçe üretimini yürütür.
 
@@ -23,26 +23,24 @@ Bu skill, idare ve vergi mahkemeleri ile Danıştay, Kamu İhale Kurulu (`KİK`)
 
 ## Zorunlu Sohbet Çıktı Şablonu (Atlanamaz)
 
-```markdown
-> **imzala Türk İçtihat ve Mevzuat Arşivi** · İdare, Vergi Yargısı ve Bireysel Başvuru Çalışması *(Avukat incelemesi için taslaktır)*
-> **İdari İşlem / Başvuru Türü:** [...] · **Çalışan imzala Motorları:** [`sure_hesapla` · `kunye_dogrula` · `kurum_karari_ara` / `aym_ara`]
+> **imzala.net Türk İçtihat ve Mevzuat Arşivi** · İdare, Vergi Yargısı ve Bireysel Başvuru Çalışması *(Avukat incelemesi için taslaktır)*
+> **İdari İşlem / Başvuru Türü:** [...] · **Çalışan imzala.net Motorları:** [`sure_hesapla` · `kunye_dogrula` · `kurum_karari_ara` / `aym_ara`]
 
-### 1. İdari / Vergi Dava Açma Süresi ve Parasal Hesap Tablosu (`imzala`)
+### 1. İdari / Vergi Dava Açma Süresi ve Parasal Hesap Tablosu (`imzala.net`)
 
-| Süre / Vergi-Faiz Kalemi | Tebliğ / Başvuru / Dönem | Kesin Son Gün veya Tutar | imzala Doğrulama Kaynağı |
+| Süre / Vergi-Faiz Kalemi | Tebliğ / Başvuru / Dönem | Kesin Son Gün veya Tutar | imzala.net Doğrulama Kaynağı |
 |---|---|---|---|
-| [Örn. Dava Açma / AYM Son Günü] | [...] | **[GG.AA.YYYY]** `[imzala Süre Motoru]` | `sure_hesapla` (`İYUK m. ...`) |
-| [Örn. Gecikme Faizi / Harç] | [...] | **[Tutar TL]** `[imzala Hesap Motoru]` | `hukuk_hesapla` |
+| [Örn. Dava Açma / AYM Son Günü] | [...] | **[GG/AA/YYYY]** `[imzala.net Süre Motoru]` | `sure_hesapla` (`İYUK m. ...`) |
+| [Örn. Gecikme Faizi / Harç] | [...] | **[Tutar TL]** `[imzala.net Hesap Motoru]` | `hukuk_hesapla` |
 
 ### 2. Mevzuat ve Doğrulanmış Danıştay / Kurul / AYM Emsalleri
-- **[Kanun / Yönetmelik m. ...]** `[imzala Mevzuat Arşivi]`: [...]
-- **[Danıştay ... D. / İDDK / VDDK / KİK / AYM Künyesi]** — **[imzala Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
+- **[Kanun / Yönetmelik m. ...]** `[imzala.net Mevzuat Arşivi]`: [...]
+- **[Danıştay ... D. / İDDK / VDDK / KİK / AYM Künyesi]** — **[imzala.net Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
 
-### 3. İdare / Vergi Mahkemesi veya AYM Başvuru Dilekçesi *(UYAP `.udf` İçin Temiz Metin)*
-*(Not: Aşağıdaki resmî dilekçe metni hiçbir internet adresi, belge kimliği ve `imzala` adı içermez.)*
+### 3. İdare / Vergi Mahkemesi veya AYM Başvuru Dilekçesi *(UYAP UDF İçin Temiz Metin)*
+*(Not: Aşağıdaki resmî dilekçe metni hiçbir internet adresi (`https://...`), `documentId` ve `imzala.net` adı içermez.)*
 
 > [Yürütmenin Durdurulması İstemli İptal / Tam Yargı / Vergi Mahkemesi Dilekçesi...]
 
 ---
-*Kaynak ve Doğrulama: **imzala Türk İçtihat ve Mevzuat Arşivi***
-```
+*Kaynak ve Doğrulama: **imzala.net Türk İçtihat ve Mevzuat Arşivi***

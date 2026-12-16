@@ -3,14 +3,14 @@ name: atif-denetimi
 description: "Dilekçe, karşı taraf layihası, bilirkişi raporu, mütalaa veya herhangi bir hukuki metindeki Yargıtay/Danıştay/AYM karar numaralarını (bu karar gerçek mi, doğru mu), kanun maddelerini ve tırnak içi alıntıları imzala arşiviyle denetler; uydurma kararları ve karşı oy (muhalefet şerhi) tuzaklarını yakalayıp mahkeme itiraz taslağı üretir."
 ---
 
-# imzala Künye, Birebir Alıntı ve Karşı Oy Denetimi (`/imzala:atif-denetimi`)
+# imzala.net Künye, Birebir Alıntı ve Karşı Oy Denetimi
 
 Bu skill, tek bir karar numarasının teyidinden 50 sayfalık karşı taraf dilekçesinin toplu halüsinasyon ve karşı oy denetimine kadar tüm doğrulama işlerinde çalışır.
 
 ## Zorunlu Denetim ve Görsel Kart Adımları
 
 1. **Toplu veya Tekil Görsel Kartlı Denetim:**
-   - Tam bir dilekçe, layiha, bilirkişi raporu veya taslak verilmişse önce kotasız `metinden_atif_denetle` aletini çağır (bu çağrı sohbette doğrudan görsel **imzala atıf denetim kartını** açar).
+   - Tam bir dilekçe, layiha, bilirkişi raporu veya taslak verilmişse önce kotasız `metinden_atif_denetle` aletini çağır (bu çağrı sohbette doğrudan görsel **imzala.net atıf denetim kartını** açar).
    - Tek bir Esas/Karar künyesi sorulmuşsa kotasız `kunye_dogrula`, yanında tırnak içi cümle de verilmişse kotasız `alinti_dogrula` aletini çağır.
 2. **Derinlemesine Çapraz Kontrol (`karar_getir`, `karar_atiflari`, `mevzuat_getir`):**
    - Tırnak içi her cümlede `alinti_dogrula` ile iki şeyi kesinleştir: (a) Kelime ekleme/çıkarma var mı? (b) Alıntı bağlayıcı **çoğunluk gerekçesinde** mi, yoksa azınlıkta kalan üyenin bağlayıcı olmayan **karşı oy (muhalefet şerhi)** yazısında mı geçiyor?
@@ -21,13 +21,12 @@ Bu skill, tek bir karar numarasının teyidinden 50 sayfalık karşı taraf dile
 
 Denetim raporunu her zaman aşağıdaki şablonla sun; tablo sütunlarındaki **`imzala`** başlığını koru, alttaki resmî mahkeme itiraz kutusunu ise tamamen markasız ve internet adressiz tut:
 
-```markdown
-> **imzala Türk İçtihat ve Mevzuat Arşivi** · Künye, Alıntı ve Karşı Oy Denetim Raporu *(Avukat incelemesi için taslaktır)*
-> **Denetim Özeti (`imzala`):** Toplam [N] atıf incelendi → [X] Doğrulandı · [Y] Karşı Oy / Çarpıtma · [Z] Arşivde Yok (Olası Uydurma)
+> **imzala.net Türk İçtihat ve Mevzuat Arşivi** · Künye, Alıntı ve Karşı Oy Denetim Raporu *(Avukat incelemesi için taslaktır)*
+> **Denetim Özeti (`imzala.net`):** Toplam [N] atıf incelendi → [X] Doğrulandı · [Y] Karşı Oy / Çarpıtma · [Z] Arşivde Yok (Olası Uydurma)
 
 ### 1. Atıf Denetim Tablosu
 
-| Metindeki Atıf / Alıntı | imzala Arşiv Denetim Sonucu | Gerçek Künye ve Doğrulama Bağlantısı |
+| Metindeki Atıf / Alıntı | imzala.net Arşiv Denetim Sonucu | Gerçek Künye ve Doğrulama Bağlantısı |
 |---|---|---|
 | [Daire, E./K., Tarih] | **[DOĞRULANDI / KARŞI OY TUZAĞI / BAĞLAM ÇARPITMASI / MERCI UYUŞMAZLIĞI / ARŞİVDE YOK]** `[imzala Denetimi]` | [Gerçek merci/tarih/sonuç + doğrulama ve resmî kaynak bağlantısı] |
 
@@ -35,11 +34,10 @@ Denetim raporunu her zaman aşağıdaki şablonla sun; tablo sütunlarındaki **
 - **[Atıf No]:** [Neden kusurlu olduğu — ör. 11,7M kararlık imzala arşivinde böyle bir Esas/Karar eşleşmesi bulunmadığı veya tırnak içi cümlenin karşı oy yazısından alındığı]
 
 ### 3. Mahkemeye Sunulmaya Hazır İtiraz / Beyan Bölümü *(Resmî Dilekçe İçin Temiz Metin)*
-*(Not: Aşağıdaki bölüm doğrudan cevap/beyan dilekçenize veya `.udf` dosyanıza kopyalanmak üzere hiçbir internet adresi, belge kimliği ve arşiv adı içermeden hazırlanmıştır.)*
+*(Not: Aşağıdaki bölüm doğrudan cevap/beyan dilekçenize veya UDF dosyanıza kopyalanmak üzere hiçbir internet adresi, belge kimliği ve arşiv adı içermeden hazırlanmıştır.)*
 
 > **KARŞI YANIN DAYANDIĞI YARGI KARARLARINA İLİŞKİN BEYAN VE İTİRAZLARIMIZ**
 > 1. [Sade, ağırbaşlı Türk hukuk diliyle mahkemeye hitaben yazılmış itiraz paragrafları...]
 
 ---
-*Kaynak ve Doğrulama: **imzala Türk İçtihat ve Mevzuat Arşivi** (`metinden_atif_denetle` · `kunye_dogrula` · `alinti_dogrula`)*
-```
+*Kaynak ve Doğrulama: **imzala.net Türk İçtihat ve Mevzuat Arşivi** (`metinden_atif_denetle` · `kunye_dogrula` · `alinti_dogrula`)*

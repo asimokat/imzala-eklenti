@@ -3,7 +3,7 @@ name: tuketici-ve-sigorta
 description: "6502 sayılı TKHK tüketici uyuşmazlıkları (ayıplı mal/hizmet, hakem heyeti parasal sınırları, mesafeli sözleşme, konut, Reklam Kurulu), 2918 sayılı KTK trafik kazası araç değer kaybı, Sigorta Tahkim Komisyonu, TRH-2010 aktüerya iş göremezlik/destekten yoksun kalma tazminatı ve kira tespit/tahliye davalarını imzala motoruyla yürütür."
 ---
 
-# imzala Tüketici, Sigorta / Aktüerya Tazminat ve Kira Uyuşmazlıkları (`/imzala:tuketici-ve-sigorta`)
+# imzala.net Tüketici, Sigorta / Aktüerya Tazminat ve Kira Uyuşmazlıkları
 
 Bu skill, tüketici hukuku, trafik kazası / bedensel zarar (aktüerya) ve kira hukuku uyuşmazlıklarında parasal görev sınırlarını, dava şartı arabuluculuğu, deterministik aktüerya/kira hesabını ve emsal araştırmasını yürütür.
 
@@ -19,25 +19,23 @@ Bu skill, tüketici hukuku, trafik kazası / bedensel zarar (aktüerya) ve kira 
 
 ## Zorunlu Sohbet Çıktı Şablonu (Atlanamaz)
 
-```markdown
-> **imzala Türk İçtihat ve Mevzuat Arşivi** · Tüketici, Sigorta / Aktüerya ve Kira Çalışması *(Avukat incelemesi için taslaktır)*
-> **Görevli Merci & Ön Şart:** [Hakem Heyeti / Arabuluculuk + Mahkeme / Sigorta Tahkim] · **Çalışan imzala Motorları:** [`hukuk_hesapla` · `veri_getir` · `sure_hesapla`]
+> **imzala.net Türk İçtihat ve Mevzuat Arşivi** · Tüketici, Sigorta / Aktüerya ve Kira Çalışması *(Avukat incelemesi için taslaktır)*
+> **Görevli Merci & Ön Şart:** [Hakem Heyeti / Arabuluculuk + Mahkeme / Sigorta Tahkim] · **Çalışan imzala.net Motorları:** [`hukuk_hesapla` · `veri_getir` · `sure_hesapla`]
 
-### 1. Tazminat / Kira / Görev Sınırı ve Süre Tablosu (`imzala`)
+### 1. Tazminat / Kira / Görev Sınırı ve Süre Tablosu (`imzala.net`)
 
-| Hesap veya Usul Kalemi | Parametre / Dönem | Hesaplanan Değer veya Son Gün | imzala Doğrulama Kaynağı |
+| Hesap veya Usul Kalemi | Parametre / Dönem | Hesaplanan Değer veya Son Gün | imzala.net Doğrulama Kaynağı |
 |---|---|---|---|
-| [Örn. TRH-2010 Tazminat / TÜFE Kira / Hakem Sınırı] | [...] | **[Tutar TL / GG.AA.YYYY]** `[imzala Hesap / Cetvel Motoru]` | `hukuk_hesapla` / `veri_getir` |
+| [Örn. TRH-2010 Tazminat / TÜFE Kira / Hakem Sınırı] | [...] | **[Tutar TL / GG/AA/YYYY]** `[imzala.net Hesap / Cetvel Motoru]` | `hukuk_hesapla` / `veri_getir` |
 
 ### 2. Mevzuat ve Doğrulanmış Yargıtay / Reklam Kurulu Emsalleri
-- **[6502 s. TKHK / 2918 s. KTK / 6098 s. TBK m. ...]** `[imzala Mevzuat Arşivi]`: [...]
-- **[Yargıtay 3. HD / 4. HD / Reklam Kurulu Künyesi]** — **[imzala Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
+- **[6502 s. TKHK / 2918 s. KTK / 6098 s. TBK m. ...]** `[imzala.net Mevzuat Arşivi]`: [...]
+- **[Yargıtay 3. HD / 4. HD / Reklam Kurulu Künyesi]** — **[imzala.net Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
 
-### 3. Başvuru / İhtarname / Dava Dilekçesi *(UYAP `.udf` İçin Temiz Metin)*
-*(Not: Aşağıdaki resmî metin hiçbir internet adresi, belge kimliği ve `imzala` adı içermez.)*
+### 3. Başvuru / İhtarname / Dava Dilekçesi *(UYAP UDF İçin Temiz Metin)*
+*(Not: Aşağıdaki resmî metin hiçbir internet adresi (`https://...`), `documentId` ve `imzala.net` adı içermez.)*
 
 > [Tüketici Hakem Heyeti / Sigorta Şirketi Başvurusu / Sigorta Tahkim veya Mahkeme Dilekçesi...]
 
 ---
-*Kaynak ve Doğrulama: **imzala Türk İçtihat ve Mevzuat Arşivi***
-```
+*Kaynak ve Doğrulama: **imzala.net Türk İçtihat ve Mevzuat Arşivi***

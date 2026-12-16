@@ -1,4 +1,4 @@
-﻿# imzala.net içtihat arşivini DeepSeek Harness'a ekler.
+﻿﻿# imzala.net içtihat arşivini DeepSeek Harness'a ekler.
 #   1) Profilin cordis.patch.yml dosyasına imzala MCP girdisini ekler; önce yedek alır.
 #   2) ictihat-arastirma ve dilekce-yazimi skill'lerini ~/.dsh/skills altına kopyalar.
 #   3) Kısa çalışma kurallarını ~/.dsh/AGENTS.md içine işaretli bir bölüm olarak yazar.
@@ -37,15 +37,17 @@ if ($yeni -eq $lf) {
   Write-Host "MCP yaması yazıldı. Yedek: $yama.yedek-$damga"
 }
 
-# 2) Skill'ler
+# 2) Skill'ler (depodaki tüm uzmanlık becerileri kopyalanır)
 $skillKok = Join-Path $dsh 'skills'
 New-Item -ItemType Directory -Force -Path $skillKok | Out-Null
-foreach ($s in 'ictihat-arastirma', 'dilekce-yazimi') {
+$skillKaynak = Join-Path $depo 'skills'
+foreach ($dizin in Get-ChildItem -Path $skillKaynak -Directory) {
+  $s = $dizin.Name
   $hedef = Join-Path $skillKok $s
   if (Test-Path $hedef) { Remove-Item $hedef -Recurse -Force }
-  Copy-Item (Join-Path $depo "skills\$s") $hedef -Recurse
+  Copy-Item $dizin.FullName $hedef -Recurse
 }
-Write-Host "Skill'ler kopyalandı: $skillKok"
+Write-Host "Skill'ler kopyalandı ($((Get-ChildItem -Path $skillKaynak -Directory).Count) adet): $skillKok"
 
 # 3) Çalışma kuralları (işaretler arasındaki bölüm her çalıştırmada yenilenir)
 $agents = Join-Path $dsh 'AGENTS.md'

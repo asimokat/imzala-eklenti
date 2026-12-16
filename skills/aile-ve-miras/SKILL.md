@@ -3,7 +3,7 @@ name: aile-ve-miras
 description: "4721 sayılı Türk Medeni Kanunu (TMK) kapsamında çekişmeli ve anlaşmalı boşanma protokolü, velayet, nafaka, maddi/manevi tazminat, ziynet eşyası alacağı, TMK m.218-241 edinilmiş mallara katılma/DAPA ve 2. HD kredili mal tasfiyesi ile TMK m.495-506 miras payları, saklı pay/tenkis ve muris muvazaası hesabını imzala motoruyla yürütür."
 ---
 
-# imzala Aile Hukuku, Mal Rejimi Tasfiyesi ve Miras / Tenkis (`/imzala:aile-ve-miras`)
+# imzala.net Aile Hukuku, Mal Rejimi Tasfiyesi ve Miras / Tenkis
 
 Bu skill, aile ve miras hukuku davalarında hem Yargıtay 2. Hukuk Dairesi / 7. HD / 1. HD ve HGK emsal araştırmasını hem de deterministik mal rejimi ve miras kesri hesaplamalarını yürütür.
 
@@ -19,25 +19,23 @@ Bu skill, aile ve miras hukuku davalarında hem Yargıtay 2. Hukuk Dairesi / 7. 
 
 ## Zorunlu Sohbet Çıktı Şablonu (Atlanamaz)
 
-```markdown
-> **imzala Türk İçtihat ve Mevzuat Arşivi** · Aile Hukuku, Mal Rejimi ve Miras Çalışması *(Avukat incelemesi için taslaktır)*
-> **Uyuşmazlık Konusu:** [...] · **Çalışan imzala Motorları:** [`hukuk_hesapla (mal_rejimi/miras)` · `kunye_dogrula` · `mevzuat_getir`]
+> **imzala.net Türk İçtihat ve Mevzuat Arşivi** · Aile Hukuku, Mal Rejimi ve Miras Çalışması *(Avukat incelemesi için taslaktır)*
+> **Uyuşmazlık Konusu:** [...] · **Çalışan imzala.net Motorları:** [`hukuk_hesapla (mal_rejimi/miras)` · `kunye_dogrula` · `mevzuat_getir`]
 
-### 1. Mal Rejimi / Miras ve Saklı Pay Hesap Tablosu (`imzala`)
+### 1. Mal Rejimi / Miras ve Saklı Pay Hesap Tablosu (`imzala.net`)
 
-| Mirasçı veya Tasfiye Kalemi | Yasal Oran / Kredi Dönemi | Hesaplanan Kesir veya Alacak Tutarı | imzala Doğrulama Kaynağı |
+| Mirasçı veya Tasfiye Kalemi | Yasal Oran / Kredi Dönemi | Hesaplanan Kesir veya Alacak Tutarı | imzala.net Doğrulama Kaynağı |
 |---|---|---|---|
-| [...] | [...] | **[Kesir / Tutar TL]** `[imzala Hesap Motoru]` | `hukuk_hesapla (mal_rejimi / miras)` |
+| [...] | [...] | **[Kesir / Tutar TL]** `[imzala.net Hesap Motoru]` | `hukuk_hesapla (mal_rejimi / miras)` |
 
 ### 2. Yürürlükteki TMK Hükmü ve Doğrulanmış Yargıtay Emsalleri
-- **[4721 s. TMK m. ...]** `[imzala Mevzuat Arşivi]`: [...]
-- **[Yargıtay 2. HD / HGK, GG.AA.YYYY, E./K.]** — **[imzala Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
+- **[4721 s. TMK m. ...]** `[imzala.net Mevzuat Arşivi]`: [...]
+- **[Yargıtay 2. HD / HGK, GG/AA/YYYY, E./K.]** — **[imzala.net Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
 
-### 3. Anlaşmalı Boşanma Protokolü veya Dava Dilekçesi *(UYAP `.udf` İçin Temiz Metin)*
-*(Not: Aşağıdaki resmî protokol veya dilekçe metni hiçbir internet adresi, belge kimliği ve `imzala` adı içermez.)*
+### 3. Anlaşmalı Boşanma Protokolü veya Dava Dilekçesi *(UYAP UDF İçin Temiz Metin)*
+*(Not: Aşağıdaki resmî protokol veya dilekçe metni hiçbir internet adresi (`https://...`), `documentId` ve `imzala.net` adı içermez.)*
 
 > [Velayet, kişisel ilişki gün/saatleri, nafaka ve TÜFE artış oranı, tazminat ve mal rejimi tasfiyesini eksiksiz düzenleyen temiz metin...]
 
 ---
-*Kaynak ve Doğrulama: **imzala Türk İçtihat ve Mevzuat Arşivi***
-```
+*Kaynak ve Doğrulama: **imzala.net Türk İçtihat ve Mevzuat Arşivi***

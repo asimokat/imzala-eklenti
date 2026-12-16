@@ -1,36 +1,74 @@
-# imzala MCP server: installation guide for AI agents
+# imzala.net MCP server & 16 Turkish Legal Skills: installation guide for AI agents
 
-imzala.net is a hosted remote MCP server for Turkish case law. There is nothing to clone, build or run locally. Do not install packages.
+`imzala.net` (`imzala: Hukuk, Karar & Kanun`) is a hosted remote MCP server and 16-skill practice-area suite for Turkish law (11.7M court & regulatory board decisions, statutes, contract triage, KVKK, mediation, 19-mode deterministic calculators, and UYAP `.udf` drafting). Nothing needs to be built or started locally.
 
-- Endpoint: `https://mcp.imzala.net/mcp`
-- Transport: Streamable HTTP
-- Authorization: OAuth 2.1 with dynamic client registration. Sign-in is by e-mail code; a 14-day trial account is created on first sign-in.
+- **Endpoint:** `https://mcp.imzala.net/mcp` (26 tools; plus zero-auth calculator endpoint `https://mcp.imzala.net/hesaplama`)
+- **Transport:** Streamable HTTP
+- **Authorization:** OAuth 2.1 + PKCE (`S256`, Dynamic Client Registration & CIMD — browser sign-in by 6-digit e-mail code with automatic 14-day trial), or personal API key (`Authorization: Bearer imz_...` from `https://mcp.imzala.net/anahtar`).
 
-## Cline
+## Cursor (Native Plugin or Global MCP + Rules)
 
-1. Open Cline's own MCP settings file. Cline reads only this file; do not create a new `cline_mcp_settings.json` in the project folder.
-   - Cline 4.x (VS Code, Cursor, JetBrains, CLI): `~/.cline/data/settings/cline_mcp_settings.json` (Windows: `%USERPROFILE%\.cline\data\settings\cline_mcp_settings.json`).
-   - Older Cline 3.x VS Code extension: `<editor user folder>/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json` (Windows VS Code: `%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`).
-   - If neither exists, ask the user to open it with MCP Servers → Configure → Configure MCP Servers.
-2. Read the file, then add this entry under `mcpServers` and keep any existing entries:
+- **Native Cursor Plugin:** This repository contains `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc` (`alwaysApply: true`), 16 `skills/`, and 4 `agents/`. Install via Cursor Marketplace or clone into `~/.cursor/plugins/local/imzala`.
+- **Manual Cursor Setup (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
+  ```json
+  {
+    "mcpServers": {
+      "imzala": {
+        "url": "https://mcp.imzala.net/mcp"
+      }
+    }
+  }
+  ```
+  Copy `rules/imzala.mdc` into `.cursor/rules/imzala.mdc` and `skills/*` into `.cursor/skills/` (or `~/.cursor/skills/`).
+
+## VS Code / GitHub Copilot (`.vscode/mcp.json`)
+
+Add to `.vscode/mcp.json` (or user MCP configuration):
+
+```json
+{
+  "servers": {
+    "imzala": {
+      "type": "http",
+      "url": "https://mcp.imzala.net/mcp"
+    }
+  }
+}
+```
+Optionally copy `rules/AGENTS.md` to `.github/copilot-instructions.md` and `skills/*` to `.github/skills/`.
+
+## Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+
+Add under `mcpServers`:
 
 ```json
 "imzala": {
-  "type": "streamableHttp",
-  "url": "https://mcp.imzala.net/mcp",
-  "disabled": false,
-  "autoApprove": []
+  "serverUrl": "https://mcp.imzala.net/mcp"
 }
 ```
+Optionally copy `rules/AGENTS.md` into `.windsurfrules`.
 
-3. Save the file. When the server asks for authorization, use the **Authenticate** action for `imzala` in the MCP Servers view. An imzala.net page opens in the browser: the user types their e-mail address, enters the 6-digit code sent to it and approves the connection.
-4. If OAuth is not possible in this client, ask the user for a personal API key from https://mcp.imzala.net/anahtar (it starts with `imz_`) and add `"headers": { "Authorization": "Bearer <key>" }` to the entry. Never invent a key; the user must paste it.
-5. Check the connection: the server exposes 26 tools, among them `ictihat_ara`, `karar_getir`, `mevzuat_getir`, `sure_hesapla`, `hukuk_hesapla`, `karar_atiflari` and `kunye_dogrula`. Call `kunye_dogrula` with `esas` "2023/1532" and `karar` "2024/250"; the result should say the decision exists (Yargıtay 3. Hukuk Dairesi, 18.01.2024).
+## Cline / Roo Code
 
-## Other MCP clients
+1. Open Cline's own MCP settings file (do not create a new `cline_mcp_settings.json` in the project folder):
+   - Cline 4.x (VS Code, Cursor, JetBrains, CLI): `~/.cline/data/settings/cline_mcp_settings.json` (Windows: `%USERPROFILE%\.cline\data\settings\cline_mcp_settings.json`).
+   - Older Cline 3.x VS Code extension: `<editor user folder>/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json`.
+   - If neither exists, ask the user to open it via **MCP Servers → Configure → Configure MCP Servers**.
+2. Add this entry under `mcpServers` while preserving existing entries:
+   ```json
+   "imzala": {
+     "type": "streamableHttp",
+     "url": "https://mcp.imzala.net/mcp",
+     "disabled": false,
+     "autoApprove": []
+   }
+   ```
+3. Authenticate via browser e-mail code (**Authenticate** button) or, if OAuth is unavailable, ask the user for a personal API key from `https://mcp.imzala.net/anahtar` (`"headers": { "Authorization": "Bearer <key>" }`). Never invent a key.
 
-Add `https://mcp.imzala.net/mcp` as a Streamable HTTP server. Clients that support OAuth sign in on first use; others use the personal API key as a Bearer token.
+## Verify the Connection
 
-## Optional skills
+Call `kunye_dogrula` with `esas: "2023/1532"` and `karar: "2024/250"`. The server should confirm **Yargıtay 3. Hukuk Dairesi, 18.01.2024, ONAMA**.
 
-The `skills/` folder of this repository holds two skills in the Agent Skills format (`ictihat-arastirma`, `dilekce-yazimi`). Copy them into the client's skills folder if it supports skills.
+## 16 Bundled Practice-Area Skills (`skills/`)
+
+`get-started`, `buro-profili`, `ictihat-arastirma`, `atif-denetimi`, `sozlesme-inceleme`, `sirketler-ve-birlesme`, `kvkk-uyum`, `arabuluculuk-iscilik`, `icra-ve-iflas`, `ceza-ve-infaz`, `aile-ve-miras`, `idare-ve-vergi-davasi`, `tuketici-ve-sigorta`, `marka-patent-fshhm`, `sure-ve-hesaplama`, and `dilekce-yazimi` (includes offline stdlib Python `scripts/md2udf.py` UYAP `.udf` converter).

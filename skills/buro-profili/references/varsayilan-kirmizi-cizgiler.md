@@ -1,6 +1,6 @@
 # Türk Hukuku Sözleşme İnceleme Kontrol Listesi (Playbook Referansı)
 
-Bu referans dosyası, `/imzala:buro-profili` henüz özelleştirilmemişse veya büro profilinde ilgili kloz için özel bir kural tanımlanmamışsa `/imzala:sozlesme-inceleme` tarafından kontrol edilecek zorunlu Türk hukuku emredici hüküm eksenlerini içerir.
+Bu referans dosyası, `buro-profili` henüz özelleştirilmemişse veya büro profilinde ilgili kloz için özel bir kural tanımlanmamışsa `sozlesme-inceleme` tarafından kontrol edilecek zorunlu Türk hukuku emredici hüküm eksenlerini içerir.
 
 ## 1. Ticari, Hizmet ve SaaS Sözleşmeleri
 - **Genel İşlem Koşulları (TBK m. 20-25):** Karşı tarafça tek yanlı önceden hazırlanmış, müzakere edilmemiş ve müvekkil aleyhine olağandışı yük getiren hükümler (`yazılmamış sayılma` ve `içerik denetimi`).

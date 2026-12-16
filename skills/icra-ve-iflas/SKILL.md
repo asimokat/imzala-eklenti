@@ -3,7 +3,7 @@ name: icra-ve-iflas
 description: "2004 sayılı İcra ve İflas Kanunu (İİK) kapsamında ilamsız, kambiyo, kira tahliye, ilamlı ve rehnin/ipoteğin paraya çevrilmesi takipleri, ödeme emrine itiraz ve şikâyet süreleri, itirazın iptali (%20 icra inkâr tazminatı) ve kaldırılması, menfi tespit, İİK m.89 haciz ihbarnamesi, satış isteme süreleri, tasarrufun iptali, konkordato ve icra kapak hesabını imzala motoruyla yürütür."
 ---
 
-# imzala İcra ve İflas Hukuku İş Akışı (`/imzala:icra-ve-iflas`)
+# imzala.net İcra ve İflas Hukuku İş Akışı
 
 Bu skill, alacaklı ve borçlu vekilleri için takip türü seçiminden kesin süre ve kapak hesabına, icra mahkemesi şikâyet/itiraz dilekçelerinden genel mahkeme itirazın iptali ve menfi tespit davalarına kadar tüm İİK süreçlerini yönetir.
 
@@ -20,26 +20,24 @@ Bu skill, alacaklı ve borçlu vekilleri için takip türü seçiminden kesin s�
 
 ## Zorunlu Sohbet Çıktı Şablonu (Atlanamaz)
 
-```markdown
-> **imzala Türk İçtihat ve Mevzuat Arşivi** · İcra ve İflas Hukuku Süre, Kapak ve Strateji Çalışması *(Avukat incelemesi için taslaktır)*
-> **Takip / Dava Türü:** [...] · **Çalışan imzala Motorları:** [`sure_hesapla` · `hukuk_hesapla (icra_kapak/faiz)` · `mevzuat_getir`]
+> **imzala.net Türk İçtihat ve Mevzuat Arşivi** · İcra ve İflas Hukuku Süre, Kapak ve Strateji Çalışması *(Avukat incelemesi için taslaktır)*
+> **Takip / Dava Türü:** [...] · **Çalışan imzala.net Motorları:** [`sure_hesapla` · `hukuk_hesapla (icra_kapak/faiz)` · `mevzuat_getir`]
 
-### 1. Kesin İcra Süreleri ve Kapak / Tazminat Hesabı (`imzala`)
+### 1. Kesin İcra Süreleri ve Kapak / Tazminat Hesabı (`imzala.net`)
 
-| Kalem / Usul Süresi | Başlangıç / Oran | Hesaplanan Son Gün veya Tutar | imzala Doğrulama Kaynağı |
+| Kalem / Usul Süresi | Başlangıç / Oran | Hesaplanan Son Gün veya Tutar | imzala.net Doğrulama Kaynağı |
 |---|---|---|---|
-| [Örn. Ödeme Emrine İtiraz Son Günü] | [Tebliğ + UETS] | **[GG.AA.YYYY]** `[imzala Süre Motoru]` | `sure_hesapla` (`İİK m. ...`) |
-| [Örn. Toplam İcra Kapak / Faiz] | [...] | **[Tutar TL]** `[imzala Hesap Motoru]` | `hukuk_hesapla (icra_kapak)` |
+| [Örn. Ödeme Emrine İtiraz Son Günü] | [Tebliğ + UETS] | **[GG/AA/YYYY]** `[imzala.net Süre Motoru]` | `sure_hesapla` (`İİK m. ...`) |
+| [Örn. Toplam İcra Kapak / Faiz] | [...] | **[Tutar TL]** `[imzala.net Hesap Motoru]` | `hukuk_hesapla (icra_kapak)` |
 
 ### 2. Yürürlükteki İİK Hükmü ve Doğrulanmış Yargıtay Emsalleri
-- **[2004 s. İİK m. ...]** `[imzala Mevzuat Arşivi]`: [...]
-- **[Yargıtay ... HD, GG.AA.YYYY, E./K.]** — **[imzala Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
+- **[2004 s. İİK m. ...]** `[imzala.net Mevzuat Arşivi]`: [...]
+- **[Yargıtay ... HD, GG/AA/YYYY, E./K.]** — **[imzala.net Türk İçtihat Arşivi · Doğrulandı]**: [İlke + doğrulama ve resmî kaynak bağlantıları]
 
-### 3. İcra Dairesi / İcra Mahkemesi Resmî Talep veya İtiraz Metni *(UYAP `.udf` İçin Temiz Metin)*
-*(Not: Aşağıdaki resmî metin hiçbir internet adresi, belge kimliği ve `imzala` adı içermez.)*
+### 3. İcra Dairesi / İcra Mahkemesi Resmî Talep veya İtiraz Metni *(UYAP UDF İçin Temiz Metin)*
+*(Not: Aşağıdaki resmî metin hiçbir internet adresi (`https://...`), `documentId` ve `imzala.net` adı içermez.)*
 
 > [İcra müdürlüğü talebi, ödeme emrine itiraz veya icra mahkemesi dilekçesi...]
 
 ---
-*Kaynak ve Doğrulama: **imzala Türk İçtihat ve Mevzuat Arşivi***
-```
+*Kaynak ve Doğrulama: **imzala.net Türk İçtihat ve Mevzuat Arşivi***
