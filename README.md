@@ -18,9 +18,22 @@ Arşivde 11,7 milyon Türk yargı ve düzenleyici kurul kararı, madde madde yü
 | `plugin.json`, `.antigravity-plugin/plugin.json` | Eklenti tanımları (Agent Plugins / OpenAI / Kiro ve Google Antigravity Marketplace biçimleri). |
 | `mcp.json`, `mcp_config.json`, `gemini-extension.json` | `https://mcp.imzala.net/mcp` adresindeki uzak MCP sunucusuna bağlanır (26 alet; girişsiz hesaplama kapısı: `https://mcp.imzala.net/hesaplama`). Arşive veri yazılmaz. |
 | `skills/get-started` | İlk bağlantıyı ve ilk soruları anlatır. |
+| `skills/buro-profili` | Büro/şirket çalışma tarafını ve sözleşme kırmızı çizgilerini (playbook) kaydeder. |
 | `skills/ictihat-arastirma` | Arama yöntemi: kelime ve anlam araması birlikte, karar ve kanun maddesi okunmadan atıf yok, künye doğrulama, çift yönlü atıf ağı ve deterministik süre/hesaplama/infaz motoru. |
+| `skills/atif-denetimi` | Karşı dilekçe, bilirkişi raporu ve taslaklarda uydurma künye ve karşı oy (muhalefet şerhi) tuzağı yakalama + mahkeme itiraz bölümü. |
+| `skills/sozlesme-inceleme` | TBK, TTK, İşK, TKHK ve KVKK emredici hükümlerine göre Yeşil/Sarı/Kırmızı sözleşme triyajı ve revize madde üretimi. |
+| `skills/sirketler-ve-birlesme` | 6102 s. TTK YK/GK kararları, TTK m. 376 borca batıklık, Rekabet Kurumu birleşme/devralma ve veri odası (due diligence) tablo incelemesi. |
+| `skills/kvkk-uyum` | 6698 s. KVKK, Kurul kararları, DPA, aydınlatma/açık rıza ayrımı, yurt dışı aktarım, ilgili kişi başvurusu ve yapay zekâ uyumu. |
+| `skills/arabuluculuk-iscilik` | İş, ticaret, tüketici ve kirada dava şartı kontrolü, duran süreler, işçilik/tarife hesabı ve İİK m. 38 anlaşma tutanağı. |
+| `skills/icra-ve-iflas` | 2004 s. İİK takip türleri, itiraz/şikâyet süreleri, itirazın iptali (%20 inkâr tazminatı), m. 89 haciz ihbarnamesi, konkordato ve icra kapak. |
+| `skills/ceza-ve-infaz` | 5237 s. TCK suç unsurları, CMK tutukluluk/kanun yolu süreleri, TCK zamanaşımı ve 5275 s. CGTİK lehe yatar/infaz hesabı. |
+| `skills/aile-ve-miras` | 4721 s. TMK boşanma protokolü, velayet/nafaka/ziynet, mal rejimi (katılma/DAPA/2. HD kredili mal) ve miras/saklı pay kesirleri. |
+| `skills/idare-ve-vergi-davasi` | 2577 s. İYUK iptal/tam yargı, yürütmenin durdurulması (m. 27), KİK ihale şikâyeti, vergi/özelge ve AYM bireysel başvuru (30 gün). |
+| `skills/tuketici-ve-sigorta` | 6502 s. TKHK hakem heyeti sınırları, Reklam Kurulu, KTK trafik kazası, Sigorta Tahkim, TRH-2010 aktüerya ve kira tespit/tahliye. |
+| `skills/marka-patent-fshhm` | 6769 s. SMK, TÜRKPATENT bülten taraması ve itiraz süreleri, WIPO MGS mal/hizmet Türkçesi, yayına/YİDK'ya itiraz ve FSHHM davaları. |
+| `skills/sure-ve-hesaplama` | UETS ve adli tatil dahil usul/icra süreleri ile 19 modlu deterministik hukuk hesaplama merkezi. |
 | `skills/dilekce-yazimi` | Dilekçe biçimi ve `md2udf.py` ile UYAP'ın UDF biçimine dönüştürme. |
-| `agents/kunye-denetcisi.md`, `agents/ictihat-arastirmacisi.md` | Salt okunur künye/alıntı denetçisi ve izole içtihat araştırma alt-ajanları (Google Antigravity). |
+| `agents/*.md` (4 alt-ajan) | `kunye-denetcisi`, `ictihat-arastirmacisi`, `sozlesme-denetcisi` ve `hesap-ve-sure-denetcisi` salt okunur uzman alt-ajanlar (Google Antigravity). |
 | `rules/AGENTS.md` | Her zaman açık kısa çalışma kuralları (Google Antigravity ve Gemini CLI tarafından kullanılır). |
 | `deepseek-harness/` | DeepSeek Harness için yama parçası, kurallar ve kurulum betiği. |
 
