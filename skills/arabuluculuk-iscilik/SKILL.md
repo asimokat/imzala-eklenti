@@ -14,10 +14,11 @@ Bu skill, arabulucular ve taraf vekilleri için dava şartı denetimini, determi
    - Başvuru ve son tutanak sonrası dava açma sürelerini (işe iadede **1 ay + 2 hafta**, itirazın iptalinde `duran_gun`, UETS `+5 gün`, tatil kaydırması) mutlaka `sure_hesapla` ile hesapla (bu çağrı görsel **imzala.net süre kartını** açar).
 2. **Alacak, Kira, Faiz ve Tarife (`veri_getir` + `hukuk_hesapla`):**
    - Fesih dönemine ait kıdem tavanı, brüt/net asgari ücret ve SGK tavanını `veri_getir` (`cetvel`) ile çek.
-   - Kıdem, ihbar, yıllık izin ve fazla çalışma alacaklarını `hukuk_hesapla` (`iscilik`), kira artışını (`kira_artis`), dönem kırılımlı faizi (`faiz`), 2026 Arabuluculuk Asgari Ücret Tarifesini (`arabuluculuk`), vekâlet ücretini (`vekalet`) ve serbest meslek makbuzunu (`smm`) deterministik motorla hesapla (bu çağrılar görsel **imzala.net hesaplama kartını** açar).
+   - Kıdem, ihbar, yıllık izin ve fazla çalışma alacaklarını `hukuk_hesapla` (`iscilik`), kira artışını (`kira_artis`), dönem kırılımlı faizi (`faiz`), yürürlükteki Arabuluculuk Asgari Ücret Tarifesini (`arabuluculuk`), vekâlet ücretini (`vekalet`) ve serbest meslek makbuzunu (`smm`) deterministik motorla hesapla (bu çağrılar görsel **imzala.net hesaplama kartını** açar).
 3. **İİK m. 38 Anlaşma Belgesi Güvenlik Kontrolleri:**
    - Her alacak kalemi için (kıdem, ihbar, fazla çalışma, yıllık izin, kira farkı, arabuluculuk ücreti) **net/brüt tutar ayrı ayrı** gösterilir; kalem ve tutar içermeyen muğlak ibra ifadelerinden kaçınılır (gerektiğinde Yargıtay 9. HD içtihadını `ictihat_ara` + `karar_getir` + `kunye_dogrula` ile doğrula).
-   - **İşe İade Zorunlu Unsurları (7036 sayılı Kanun m. 3/15):** İşe başlatma tarihi, boşta geçen süre ücreti ve işe başlatmama tazminatı parasal olarak açıkça yazılmazsa anlaşma sağlanamamış sayılır; bu üç rakam olmadan işe iade anlaşma tutanağı üretme.
+   - **İşe İade Zorunlu Unsurları (4857 sayılı Kanun m. 21):** Taraflar işçinin işe başlatılması konusunda anlaşırsa bir tarih ve iki tutar açıkça yazılır: işe başlatma tarihi, boşta geçen süre ücreti ile diğer hakların parasal miktarı, işe başlatmama tazminatının parasal miktarı. Biri eksikse anlaşma sağlanamamış sayılır; eksik bilgiyi sor, tamamlanmadan işe iade anlaşma belgesi üretme.
+   - **İmza ve Şerh Kuralı (6325 sayılı Kanun m. 18/4):** Şerhsiz ilam niteliği için anlaşma belgesini taraflar, avukatları ve arabulucu birlikte imzalar; ticari uyuşmazlıkta avukatlar ile arabulucunun imzası yeterlidir. Kira, ortaklığın giderilmesi, kat mülkiyeti ve komşu hakkı (m. 18/B) ile taşınmazın devri veya sınırlı ayni hak (m. 17/B) uyuşmazlıklarında imzalar yetmez, icra edilebilirlik şerhi zorunludur; bu belgelerde şerh alınmadan ilam niteliğinden söz etme, şerhin sulh hukuk mahkemesinden alınacağını belirt.
    - Taksitli ödemede kesin tarihler, IBAN ve gecikme hâlinde muacceliyet + faiz şartı açıkça yazılır.
 
 ## Zorunlu Sohbet Çıktı Şablonu (Atlanamaz)
@@ -32,7 +33,7 @@ Her rakamın yanına `[imzala.net Hesap Motoru]` / `[imzala.net Süre Motoru]` e
 | Kalem / Süre | Brüt / Başlangıç | Kesinti / Duran Gün | Net Tutar / Kesin Son Gün | imzala.net Kaynağı |
 |---|---|---|---|---|
 | [Örn. Kıdem Tazminatı] | [...] | [Damga V.] | **[Net Tutar TL]** `[imzala.net Hesap Motoru]` | `hukuk_hesapla (iscilik)` + Kıdem Tavanı `[imzala.net Resmî Cetvel]` |
-| [Örn. Arabuluculuk Ücreti] | [...] | [KDV/Stopaj] | **[Tutar TL]** `[imzala.net Hesap Motoru]` | `2026 AAT — hukuk_hesapla (arabuluculuk)` |
+| [Örn. Arabuluculuk Ücreti] | [...] | [KDV/Stopaj] | **[Tutar TL]** `[imzala.net Hesap Motoru]` | `Yürürlükteki tarife: hukuk_hesapla (arabuluculuk)` |
 | [Örn. Son Dava Açma Günü] | [Tebliğ/Tutanak] | [Duran gün / Tatil] | **[GG/AA/YYYY]** `[imzala.net Süre Motoru]` | `sure_hesapla` |
 
 ### 2. İİK m. 38 Uyumlu Resmî Anlaşma Belgesi Taslağı *(İmza ve UDF İçin Temiz Metin)*

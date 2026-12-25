@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imzala",
   "displayName": "imzala: Hukuk, Karar & Kanun",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Turkish law research for lawyers: 11.7M court decisions, legislation, contract review, citation checks, legal calculators and UYAP UDF petitions.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [

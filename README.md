@@ -36,7 +36,7 @@ Arşivde **11,7 milyon** Türk yargı ve düzenleyici kurul kararı, madde madde
 | `sozlesme-inceleme` | Kira, iş, SaaS, NDA ve ticari sözleşmelerde TBK/TTK emredici hüküm kontrolü, Yeşil/Sarı/Kırmızı tablo, temiz revize madde ve `docx_redline.py` ile Word **Değişiklikleri İzle (`.docx` Track Changes)** çıktısı. |
 | `sirketler-ve-birlesme` | TTK A.Ş./Ltd. genel kurul ve YK kararları, pay devri (`SPA`/`SHA`), M&A veri odası ve Rekabet/TTSG taraması. |
 | `kvkk-uyum` | 6698 s. KVKK (güncel m. 6 ve m. 9 yurt dışı aktarım), DPA, aydınlatma metni, veri ihlali süreleri ve Kurul kararları. |
-| `arabuluculuk-iscilik` | 7036/TTK 5-A/TKHK 73-A/HUAK 18-B dava şartı, kıdem/ihbar/fazla çalışma/kira/2026 AAT hesabı ve İİK m. 38 anlaşma tutanağı. |
+| `arabuluculuk-iscilik` | 7036/TTK 5-A/TKHK 73-A/HUAK 18-B dava şartı, kıdem/ihbar/fazla çalışma/kira/yürürlükteki arabuluculuk tarifesi hesabı ve İİK m. 38 anlaşma tutanağı. |
 | `icra-ve-iflas` | İİK süreleri, icra kapak ve TBK m. 100 kısmi ödeme hesabı, itirazın iptali, menfi tespit, haciz ve konkordato. |
 | `ceza-ve-infaz` | TCK/CMK savunma ve katılan dilekçesi, dava zamanaşımı ve 5275 s. Kanun koşullu salıverilme/denetimli serbestlik/içtima hesabı. |
 | `aile-ve-miras` | Boşanma protokolü, nafaka, TMK m. 202-241 mal rejimi (`katılma`/`DAPA`/kredili mal) ve saklı paylı miras kesir hesabı. |
