@@ -2,6 +2,7 @@
 name: bulten-ve-marka-denetcisi
 description: "6769 sayılı Sınai Mülkiyet Kanunu (SMK) kapsamında TÜRKPATENT Resmî Marka/Tasarım/Patent/Coğrafi İşaret Bülteni taraması, adli tatilde uzamayan yayına itiraz ve YİDK iptal davası süreleri, WIPO MGS Türkçe mal/hizmet listesi, iltibas ve 5 yıllık ciddi kullanım def'i (SMK m. 19/2) analizi yapan salt okunur uzman alt-ajan."
 subagent: true
+readonly: true
 inheritMcp: true
 tools:
   - view_file

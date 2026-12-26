@@ -1,6 +1,6 @@
-﻿﻿# imzala.net içtihat arşivini DeepSeek Harness'a ekler.
+﻿# imzala.net içtihat arşivini DeepSeek Harness'a ekler.
 #   1) Profilin cordis.patch.yml dosyasına imzala MCP girdisini ekler; önce yedek alır.
-#   2) ictihat-arastirma ve dilekce-yazimi skill'lerini ~/.dsh/skills altına kopyalar.
+#   2) skills/ altındaki bütün becerileri imzala- önekiyle ~/.dsh/skills altına kopyalar.
 #   3) Kısa çalışma kurallarını ~/.dsh/AGENTS.md içine işaretli bir bölüm olarak yazar.
 #   4) IMZALA_ANAHTAR tanımlı değilse anahtarı gizli olarak sorar; boş geçilebilir.
 #      -AnahtarYenile: tanımlı olsa da yeni anahtarı sorar (anahtar değiştirildiğinde).
@@ -37,15 +37,24 @@ if ($yeni -eq $lf) {
   Write-Host "MCP yaması yazıldı. Yedek: $yama.yedek-$damga"
 }
 
-# 2) Skill'ler (depodaki tüm uzmanlık becerileri kopyalanır)
+# 2) Skill'ler (hepsi imzala- önekiyle; aynı adlı başka becerinin üzerine yazılmaz)
 $skillKok = Join-Path $dsh 'skills'
 New-Item -ItemType Directory -Force -Path $skillKok | Out-Null
 $skillKaynak = Join-Path $depo 'skills'
 foreach ($dizin in Get-ChildItem -Path $skillKaynak -Directory) {
   $s = $dizin.Name
-  $hedef = Join-Path $skillKok $s
+  $hedef = Join-Path $skillKok "imzala-$s"
   if (Test-Path $hedef) { Remove-Item $hedef -Recurse -Force }
   Copy-Item $dizin.FullName $hedef -Recurse
+  # Becerilerin birbirine verdiği göreli yol, önekli klasör adına uyar
+  $md = Join-Path $hedef 'SKILL.md'
+  $icerik = Oku $md
+  $uyarli = $icerik -replace '/\.\./(?=[a-z])', '/../imzala-'
+  if ($uyarli -ne $icerik) { Yaz $md $uyarli }
+  # 1.3.0 ve öncesinin öneksiz kopyası; yalnız imzala.net becerisiyse kaldırılır
+  $onceki = Join-Path $skillKok $s
+  $oncekiMd = Join-Path $onceki 'SKILL.md'
+  if ((Test-Path $oncekiMd) -and (Oku $oncekiMd).Contains('imzala.net')) { Remove-Item $onceki -Recurse -Force }
 }
 Write-Host "Skill'ler kopyalandı ($((Get-ChildItem -Path $skillKaynak -Directory).Count) adet): $skillKok"
 
@@ -56,7 +65,6 @@ $son = '<!-- imzala:bitis -->'
 $bolum = "$bas`n" + ((Oku (Join-Path $burasi 'AGENTS.md')) -replace "`r`n", "`n").TrimEnd() + "`n$son`n"
 if (Test-Path $agents) {
   $eski = Oku $agents
-  Copy-Item $agents "$agents.yedek-$damga"
   $i = $eski.IndexOf($bas)
   $j = $eski.IndexOf($son)
   if ($i -ge 0 -and $j -gt $i) {
@@ -65,11 +73,14 @@ if (Test-Path $agents) {
   } else {
     $yeni = $eski.TrimEnd() + "`n`n" + $bolum
   }
-  Yaz $agents $yeni
+  if ($yeni -ne $eski) {
+    Copy-Item $agents "$agents.yedek-$damga"
+    Yaz $agents $yeni
+  }
 } else {
   Yaz $agents $bolum
 }
-Write-Host "Çalışma kuralları yazıldı: $agents"
+Write-Host "Çalışma kuralları güncel: $agents"
 
 # 4) Anahtar
 if ([Environment]::GetEnvironmentVariable('IMZALA_ANAHTAR', 'User') -and -not $AnahtarYenile) {

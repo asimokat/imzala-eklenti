@@ -2,6 +2,7 @@
 name: sirket-ve-veri-odasi-denetcisi
 description: "6102 sayılı TTK kapsamında A.Ş. ve Ltd. Şti. genel kurul ve yönetim kurulu kararlarını, esas sözleşme tadillerini, pay devri (SPA/SHA) ve birleşme/devralma (M&A) veri odası belge setlerini, TTK m. 376 borca batıklık, ortaklar cari/adat, TTSG ve Rekabet Kurumu bildirim eşiklerini imzala.net arşiviyle salt okunur denetleyen uzman alt-ajan."
 subagent: true
+readonly: true
 inheritMcp: true
 tools:
   - view_file

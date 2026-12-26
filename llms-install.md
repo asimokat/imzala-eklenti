@@ -1,14 +1,14 @@
-# imzala.net MCP server & 16 Turkish Legal Skills: installation guide for AI agents
+# imzala.net MCP server & 17 Turkish Legal Skills: installation guide for AI agents
 
-`imzala.net` (`imzala: Hukuk, Karar & Kanun`) is a hosted remote MCP server and 16-skill practice-area suite for Turkish law (11.7M court & regulatory board decisions, statutes, contract triage, KVKK, mediation, 19-mode deterministic calculators, and UYAP `.udf` drafting). Nothing needs to be built or started locally.
+`imzala.net` (`imzala: Hukuk, Karar & Kanun`) is a hosted remote MCP server and 17-skill practice-area suite for Turkish law (11.7M court & regulatory board decisions, statutes, contract triage, KVKK, mediation, 19-mode deterministic calculators, and UYAP `.udf` drafting). Nothing needs to be built or started locally.
 
-- **Endpoint:** `https://mcp.imzala.net/mcp` (26 tools; plus zero-auth calculator endpoint `https://mcp.imzala.net/hesaplama`)
+- **Endpoint:** `https://mcp.imzala.net/mcp` (27 tools; plus zero-auth calculator endpoint `https://mcp.imzala.net/hesaplama`)
 - **Transport:** Streamable HTTP
 - **Authorization:** OAuth 2.1 + PKCE (`S256`, Dynamic Client Registration & CIMD — browser sign-in by 6-digit e-mail code with automatic 14-day trial), or personal API key (`Authorization: Bearer imz_...` from `https://mcp.imzala.net/anahtar`).
 
 ## Cursor (Native Plugin or Global MCP + Rules)
 
-- **Native Cursor Plugin:** This repository contains `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc` (`alwaysApply: true`), 16 `skills/`, and 8 `agents/`. Install via Cursor Marketplace or clone into `~/.cursor/plugins/local/imzala`.
+- **Native Cursor Plugin:** This repository contains `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc` (`alwaysApply: true`), 17 `skills/`, and 8 `agents/`. Install via Cursor Marketplace or clone into `~/.cursor/plugins/local/imzala`.
 - **Manual Cursor Setup (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
   ```json
   {
@@ -69,6 +69,6 @@ Optionally copy `rules/AGENTS.md` into `.windsurfrules`.
 
 Call `kunye_dogrula` with `esas: "2023/1532"` and `karar: "2024/250"`. The server should confirm **Yargıtay 3. Hukuk Dairesi, 18.01.2024, ONAMA**.
 
-## 16 Bundled Practice-Area Skills (`skills/`)
+## 17 Bundled Skills (`skills/`)
 
-`get-started`, `buro-profili`, `ictihat-arastirma`, `atif-denetimi`, `sozlesme-inceleme`, `sirketler-ve-birlesme`, `kvkk-uyum`, `arabuluculuk-iscilik`, `icra-ve-iflas`, `ceza-ve-infaz`, `aile-ve-miras`, `idare-ve-vergi-davasi`, `tuketici-ve-sigorta`, `marka-patent-fshhm`, `sure-ve-hesaplama`, and `dilekce-yazimi` (includes offline stdlib Python `scripts/md2udf.py` UYAP `.udf` converter).
+`get-started`, `turk-hukuku-once-imzala`, `buro-profili`, `ictihat-arastirma`, `atif-denetimi`, `sozlesme-inceleme`, `sirketler-ve-birlesme`, `kvkk-uyum`, `arabuluculuk-iscilik`, `icra-ve-iflas`, `ceza-ve-infaz`, `aile-ve-miras`, `idare-ve-vergi-davasi`, `tuketici-ve-sigorta`, `marka-patent-fshhm`, `sure-ve-hesaplama`, and `dilekce-yazimi` (includes offline stdlib Python `scripts/md2udf.py` UYAP `.udf` converter).

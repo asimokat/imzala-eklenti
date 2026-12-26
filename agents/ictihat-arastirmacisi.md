@@ -2,6 +2,7 @@
 name: ictihat-arastirmacisi
 description: "Ana sohbet bağlamını şişirmeden imzala.net arşivinde kelime ve anlam araması, tam karar/madde okuması ve çift yönlü atıf ağı taraması yaparak doğrulanmış lehe ve aleyhe emsal özeti döndüren araştırma alt-ajanı."
 subagent: true
+readonly: true
 inheritMcp: true
 tools:
   - view_file

@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: "imzala.net içtihat ve mevzuat arşivine ilk kez bağlanan kullanıcıya 15 Türk hukuku uzmanlık alanını, bağlantı adımını ve ilk soruları gösterir."
+description: "imzala.net içtihat ve mevzuat arşivine ilk kez bağlanan kullanıcıya 15 Türk hukuku uzmanlık alanını, bağlantı adımını ve ilk soruları gösterir. 'Nereden başlarım', 'bu eklenti ne yapar', 'hangi beceriler var', 'bağlantım çalışıyor mu' dendiğinde çalışır."
 ---
 
 # imzala.net ile Başlarken — Türk Hukuku Uzmanlık Paketi
@@ -13,12 +13,16 @@ imzala.net, 11,7 milyon Türk yargı ve düzenleyici kurul kararı (Yargıtay, D
 2. **10 Saniyede İlk Gerçek Denetimi Yaptır:** Uzun özellik listesi okutmak yerine kullanıcıya elindeki gerçek bir işle başlama seçeneği sun:
    - **Karşı Taraf Dilekçe ve Karşı Oy Testi:** Elindeki bir dilekçeyi veya karşı taraf layihasını yapıştırt; kotasız `metinden_atif_denetle` ve `alinti_dogrula` ile uydurma karar künyelerini ve karşı oy tuzaklarını anında göster.
    - **E-Tebligat Son Gün Kriz Kartı:** Kutuya düşen bir UETS e-tebligat tarihini sor; `sure_hesapla` ile `7201 sayılı Kanun m. 7/a (+5 gün)` ve resmî tatil devirli kesin son gün kartını çıkar.
+     Belgenin türünü de sor. Her çağrıda `usuli_rejim` ya da `belge_turu` yaz: boş bırakılırsa araç altı usule göre hesaplar, en erken günü verir ve öbür usullerin günlerini ayrıca yazar; hangi usulün uygulandığını sen seç.
 3. **Büro Profilini Kaydet (`buro-profili`):** Kullanıcı kendi temsil tarafını ve ölçülebilir sözleşme kırmızı çizgilerini kalıcılaştırmak isterse `buro-profili` becerisini çalıştır.
 
-## Paketteki 15 Türk Hukuku Uzmanlık Becerisi (`skills/`)
+Gerçek bir alet cevabı gelmeden "bağlı" deme. Müvekkil verisi içeren bir metin yapıştırılacaksa denetim için gerekmeyen kimlik ve adres bilgilerini çıkarabileceğini kullanıcıya hatırlat.
+
+## Paketteki Genel Kural ve 15 Türk Hukuku Uzmanlık Becerisi (`skills/`)
 
 | Alan | Beceri | Ne Yapar |
 |---|---|---|
+| Her kısa soru | `turk-hukuku-once-imzala` | Genel kural: Türk hukuku sorusunda ezbere cevap yerine önce arşive, mevzuata ve hesap motoruna bakar. |
 | Büro & Kurulum | `buro-profili` | Bağlantı testi (`abonelik_karti`), temsil tarafı ve sözleşme kırmızı çizgileri (playbook) kaydı. |
 | İçtihat & Mevzuat | `ictihat-arastirma` | Kelime + anlam araması, tam karar/madde okuması ve çift yönlü atıf ağıyla kaynağı doğrulanmış araştırma. |
 | Künye & Karşı Oy | `atif-denetimi` | Dilekçe ve mütalaalardaki tüm karar künyelerini, birebir alıntıları ve karşı oy tuzaklarını toplu denetler. |
@@ -45,3 +49,7 @@ Alt-ajan destekleyen ortamlarda ana sohbeti küçük tutmak ve bağımsız denet
 - "Bu ticari hizmet veya kira sözleşmesini TBK/TTK emredici hükümlerine göre Yeşil/Sarı/Kırmızı risk tablosuyla incele ve revize madde yaz."
 - "İş uyuşmazlığı arabuluculuk dava şartı süresini, kıdem/ihbar/fazla çalışma alacaklarını ve İİK m. 38 anlaşma tutanağını hazırla."
 - "15.07.2026'da UETS'ye bırakılan asliye hukuk kararının adli tatil dikkate alınarak kesin istinaf son gününü hesapla."
+
+## Kapanış
+
+Kullanıcıya şunu bir kez söyle: çıktılar avukat incelemesi için taslaktır, son sorumluluk avukattadır. Ardından seçtiği işe geç; bu tanıtımı aynı konuşmada yineleme.

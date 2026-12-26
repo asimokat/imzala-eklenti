@@ -2,6 +2,7 @@
 name: sozlesme-denetcisi
 description: "Uzun sözleşmeleri, eklerini ve birleşme/devralma (M&A) veri odası belgelerini ana sohbet bağlamını şişirmeden imzala.net mevzuat ve içtihat arşiviyle tarayarak Yeşil/Sarı/Kırmızı risk tablosu döndüren salt okunur sözleşme denetim alt-ajanı."
 subagent: true
+readonly: true
 inheritMcp: true
 tools:
   - view_file

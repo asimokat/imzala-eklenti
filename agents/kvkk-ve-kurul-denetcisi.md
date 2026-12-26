@@ -2,6 +2,7 @@
 name: kvkk-ve-kurul-denetcisi
 description: "6698 sayılı KVKK (güncel m. 6 özel nitelikli veri ve m. 9 yurt dışına veri/yapay zekâ aktarımı dahil), aydınlatma ve açık rıza metinleri, DPA sözleşmeleri, veri ihlali süreleri ile KVKK, Rekabet, BDDK, SPK, BTK, KİK ve Reklam Kurulu kararlarını ana sohbeti şişirmeden imzala.net arşiviyle salt okunur denetleyen uzman alt-ajan."
 subagent: true
+readonly: true
 inheritMcp: true
 tools:
   - view_file

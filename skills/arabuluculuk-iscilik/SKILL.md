@@ -12,6 +12,7 @@ Bu skill, arabulucular ve taraf vekilleri için dava şartı denetimini, determi
 1. **Dava Şartı ve Hak Düşürücü Süre (`mevzuat_getir` + `sure_hesapla`):**
    - Kapsamı yürürlükteki kanun maddesinden (`7036 sayılı Kanun m. 3` iş ve iş kazası istisnası; `6102 s. TTK m. 5/A` ticari; `6502 s. TKHK m. 73/A` tüketici; `6325 s. HUAK m. 18/B` kira, kat mülkiyeti, komşu hukuku, ortaklığın giderilmesi) `mevzuat_getir` ile kontrol et.
    - Başvuru ve son tutanak sonrası dava açma sürelerini (işe iadede **1 ay + 2 hafta**, itirazın iptalinde `duran_gun`, UETS `+5 gün`, tatil kaydırması) mutlaka `sure_hesapla` ile hesapla (bu çağrı görsel **imzala.net süre kartını** açar).
+   - İşe iadedeki 1 ay ve 2 haftalık süreler HMK'nın tayin ettiği süreler değildir, adli tatilde uzadığını varsayma: `usuli_rejim="idari"` yaz (itirazın iptalinde `iik`). İşçinin açtığı davada istinaf için `belge_turu="is_istinaf"` seç. Bu iki sürede `hmk` yazılırsa adli tatile rastlayan son gün geç çıkar.
 2. **Alacak, Kira, Faiz ve Tarife (`veri_getir` + `hukuk_hesapla`):**
    - Fesih dönemine ait kıdem tavanı, brüt/net asgari ücret ve SGK tavanını `veri_getir` (`cetvel`) ile çek.
    - Kıdem, ihbar, yıllık izin ve fazla çalışma alacaklarını `hukuk_hesapla` (`iscilik`), kira artışını (`kira_artis`), dönem kırılımlı faizi (`faiz`), yürürlükteki Arabuluculuk Asgari Ücret Tarifesini (`arabuluculuk`), vekâlet ücretini (`vekalet`) ve serbest meslek makbuzunu (`smm`) deterministik motorla hesapla (bu çağrılar görsel **imzala.net hesaplama kartını** açar).

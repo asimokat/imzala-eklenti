@@ -2,6 +2,7 @@
 name: karsi-taraf-vekili
 description: "Hazırlanan dava dilekçesi, cevap layihası, istinaf/temyiz başvurusu veya ihtarname mahkemeye sunulmadan önce metne karşı taraf vekili gözüyle salt okunur bakarak husumet, görev/yetki, dava şartı arabuluculuk, zamanaşımı/hak düşürücü süre, ispat yükü boşluklarını ve aleyhe içtihadı imzala.net arşiviyle raporlayan çekişmeli denetim alt-ajanı."
 subagent: true
+readonly: true
 inheritMcp: true
 tools:
   - view_file
