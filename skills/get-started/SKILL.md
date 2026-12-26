@@ -35,9 +35,9 @@ imzala.net, 11,7 milyon Türk yargı ve düzenleyici kurul kararı (Yargıtay, D
 | Süre & Hesap | `sure-ve-hesaplama` | UETS `+5 gün`, adli/mali tatil ve bayram kaydırmalı kesin süreler ile 19 modlu faiz, harç, AAÜT ve 22 resmî cetvel. |
 | Dilekçe & UDF | `dilekce-yazimi` | İki katmanlı Türk dilekçe/layiha/ihtarname yazımı, `metinden_atif_denetle` son kontrolü ve temiz UYAP `.udf` üretimi. |
 
-## 5 Uzman Denetçi Alt-Ajan (`agents/`)
+## 8 Uzman Denetçi Alt-Ajan (`agents/`)
 
-Alt-ajan destekleyen ortamlarda ana sohbeti küçük tutmak ve bağımsız denetim almak için 5 salt okunur uzman alt-ajan kullanılır: `ictihat-arastirmacisi` (emsal ve mevzuat taraması), `kunye-denetcisi` (künye, alıntı ve karşı oy denetimi), `hesap-ve-sure-denetcisi` (süre, faiz, harç ve tarife doğrulaması), `sozlesme-denetcisi` (uzun sözleşme ve veri odası triyajı) ve `karsi-taraf-vekili` (dilekçe teslim öncesi karşı taraf gözüyle usul, ispat ve aleyhe içtihat denetimi).
+Alt-ajan destekleyen ortamlarda ana sohbeti küçük tutmak ve bağımsız denetim almak için 8 salt okunur uzman alt-ajan kullanılır: `ictihat-arastirmacisi` (emsal ve mevzuat taraması), `kunye-denetcisi` (künye, alıntı ve karşı oy denetimi), `hesap-ve-sure-denetcisi` (süre, faiz, harç ve tarife doğrulaması), `sozlesme-denetcisi` (uzun sözleşme triyajı ve yapısal kırılma analizi), `karsi-taraf-vekili` (dilekçe teslim öncesi karşı taraf gözüyle usul, ispat ve aleyhe içtihat denetimi), `bulten-ve-marka-denetcisi` (TÜRKPATENT bülten süreleri, WIPO MGS Türkçe mal/hizmet listesi ve marka iltibas/kullanım def'i analizi), `kvkk-ve-kurul-denetcisi` (6698 s. KVKK, DPA ve 21 düzenleyici kurul uyum denetimi) ve `sirket-ve-veri-odasi-denetcisi` (6102 s. TTK kurumsal kararlar, Rekabet/TTSG ve çok belgeli M&A veri odası incelemesi).
 
 ## Kullanıcıya Önerilecek İlk Sorular
 
