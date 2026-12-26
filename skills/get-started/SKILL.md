@@ -7,10 +7,13 @@ description: "imzala.net içtihat ve mevzuat arşivine ilk kez bağlanan kullan�
 
 imzala.net, 11,7 milyon Türk yargı ve düzenleyici kurul kararı (Yargıtay, Danıştay, HGK/CGK, İBK, Anayasa Mahkemesi, AİHM Türkçe çevirileri, Sayıştay, KİK, KDK, Rekabet, TİHEK, KVKK, SPK, BDDK, BTK, HSK, TBB, Ticaret Sicili Gazetesi, Uyuşmazlık Mahkemesi, BAM ve yerel mahkemeler, GİB özelgeleri) ile madde madde yürürlükteki mevzuatı, kararlar arası çift yönlü atıf ağını, 19 modlu deterministik süre/hesaplama/aktüerya/infaz motorunu, Resmî Gazete tam metnini, TÜRKPATENT bültenlerini, doktrin künyelerini ve 22 resmî rakam cetvelini tek bağlantıda sunar.
 
-## İlk Bağlantı ve Büro Profili
+## İlk 3 Dakikada Değer Anı (Hızlı Başlangıç Akışı)
 
-1. Bağlayıcı ilk kullanıldığında imzala.net giriş sayfası açılır; kullanıcı e-posta adresini yazar, gelen 6 haneli kodu girer ve izin verir.
-2. İlk kurulumda veya kullanıcı çalışma tarzını kaydetmek istediğinde `buro-profili` becerisini çalıştırarak `abonelik_karti` ile bağlantıyı doğrula ve temsil tarafı / sözleşme kırmızı çizgilerini kaydet.
+1. **Bağlantıyı Canlı Doğrula (`abonelik_karti`):** İlk kullanımda imzala.net giriş ekranında e-posta adresi ve 6 haneli doğrulama koduyla giriş yapılır. Hemen ardından kotasız `abonelik_karti` çağrılarak görsel hesap kartı açılır ve bağlantının aktif olduğu doğrulanır.
+2. **10 Saniyede İlk Gerçek Denetimi Yaptır:** Uzun özellik listesi okutmak yerine kullanıcıya elindeki gerçek bir işle başlama seçeneği sun:
+   - **Karşı Taraf Dilekçe ve Karşı Oy Testi:** Elindeki bir dilekçeyi veya karşı taraf layihasını yapıştırt; kotasız `metinden_atif_denetle` ve `alinti_dogrula` ile uydurma karar künyelerini ve karşı oy tuzaklarını anında göster.
+   - **E-Tebligat Son Gün Kriz Kartı:** Kutuya düşen bir UETS e-tebligat tarihini sor; `sure_hesapla` ile `7201 sayılı Kanun m. 7/a (+5 gün)` ve resmî tatil devirli kesin son gün kartını çıkar.
+3. **Büro Profilini Kaydet (`buro-profili`):** Kullanıcı kendi temsil tarafını ve ölçülebilir sözleşme kırmızı çizgilerini kalıcılaştırmak isterse `buro-profili` becerisini çalıştır.
 
 ## Paketteki 15 Türk Hukuku Uzmanlık Becerisi (`skills/`)
 
@@ -31,6 +34,10 @@ imzala.net, 11,7 milyon Türk yargı ve düzenleyici kurul kararı (Yargıtay, D
 | Marka & Patent | `marka-patent-fshhm` | TÜRKPATENT bülten taraması, 6769 s. SMK itiraz süreleri, WIPO MGS Türkçe mal/hizmet listesi, iltibas ve FSEK telif. |
 | Süre & Hesap | `sure-ve-hesaplama` | UETS `+5 gün`, adli/mali tatil ve bayram kaydırmalı kesin süreler ile 19 modlu faiz, harç, AAÜT ve 22 resmî cetvel. |
 | Dilekçe & UDF | `dilekce-yazimi` | İki katmanlı Türk dilekçe/layiha/ihtarname yazımı, `metinden_atif_denetle` son kontrolü ve temiz UYAP `.udf` üretimi. |
+
+## 5 Uzman Denetçi Alt-Ajan (`agents/`)
+
+Alt-ajan destekleyen ortamlarda ana sohbeti küçük tutmak ve bağımsız denetim almak için 5 salt okunur uzman alt-ajan kullanılır: `ictihat-arastirmacisi` (emsal ve mevzuat taraması), `kunye-denetcisi` (künye, alıntı ve karşı oy denetimi), `hesap-ve-sure-denetcisi` (süre, faiz, harç ve tarife doğrulaması), `sozlesme-denetcisi` (uzun sözleşme ve veri odası triyajı) ve `karsi-taraf-vekili` (dilekçe teslim öncesi karşı taraf gözüyle usul, ispat ve aleyhe içtihat denetimi).
 
 ## Kullanıcıya Önerilecek İlk Sorular
 

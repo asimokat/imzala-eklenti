@@ -36,7 +36,7 @@ Her yanıtı eksiksiz olarak aşağıdaki şablonla sun (üst başlık ve alt m�
 | Ayar Başlığı | Kaydedilen Tercih | Uygulandığı imzala.net Becerileri |
 |---|---|---|
 | Çalışma Yapısı & Taraf | [...] | Tüm beceriler |
-| Sözleşme Kırmızı Çizgileri | [...] | `sozlesme-inceleme`, `kvkk-uyum` |
+| Sözleşme Kırmızı Çizgileri | [Ölçülebilir net rakam/kural: sorumluluk tavanı, dolaylı zarar istisnası, cezai şart üst oranı ve karşılıklılığı, fesih ihbar süresi, yetkili mahkeme/tahkim, KVKK m. 9 yurt dışı aktarım kuralı] | `sozlesme-inceleme`, `kvkk-uyum` |
 | Dilekçe & UDF Biçimi | [...] | `dilekce-yazimi`, `arabuluculuk-iscilik` |
 
 **Sonraki Adım:** Yanlış veya eksik bir kırmızı çizgi varsa söyleyin; hazırsanız örnek bir sözleşme, dilekçe veya hukuki soru gönderebilirsiniz.

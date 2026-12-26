@@ -8,7 +8,7 @@
 
 ## Cursor (Native Plugin or Global MCP + Rules)
 
-- **Native Cursor Plugin:** This repository contains `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc` (`alwaysApply: true`), 16 `skills/`, and 4 `agents/`. Install via Cursor Marketplace or clone into `~/.cursor/plugins/local/imzala`.
+- **Native Cursor Plugin:** This repository contains `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc` (`alwaysApply: true`), 16 `skills/`, and 5 `agents/`. Install via Cursor Marketplace or clone into `~/.cursor/plugins/local/imzala`.
 - **Manual Cursor Setup (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
   ```json
   {

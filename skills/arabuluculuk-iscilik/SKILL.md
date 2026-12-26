@@ -1,6 +1,6 @@
 ---
 name: arabuluculuk-iscilik
-description: "İş, ticaret, tüketici ve kira uyuşmazlıklarında dava şartı arabuluculuk kontrolü, duran zamanaşımı ve hak düşürücü süre hesabı, kıdem, ihbar, fazla çalışma, yıllık izin, kira artışı ve 2026 arabuluculuk tarifesi hesabını imzala motoruyla yapar; İİK m.38 icra edilebilir anlaşma tutanağını UYAP UDF uyumlu hazırlar."
+description: "İş, ticaret, tüketici ve kira uyuşmazlıklarında dava şartı arabuluculuk kontrolü, duran zamanaşımı ve hak düşürücü süre hesabı, kıdem, ihbar, fazla çalışma, yıllık izin, kira artışı ve yürürlükteki arabuluculuk tarifesi hesabını imzala motoruyla yapar; İİK m.38 icra edilebilir anlaşma tutanağını UYAP UDF uyumlu hazırlar."
 ---
 
 # imzala.net Dava Şartı Arabuluculuk, İşçilik / Kira Hesabı ve İİK m. 38 Tutanak
@@ -20,6 +20,9 @@ Bu skill, arabulucular ve taraf vekilleri için dava şartı denetimini, determi
    - **İşe İade Zorunlu Unsurları (4857 sayılı Kanun m. 21):** Taraflar işçinin işe başlatılması konusunda anlaşırsa bir tarih ve iki tutar açıkça yazılır: işe başlatma tarihi, boşta geçen süre ücreti ile diğer hakların parasal miktarı, işe başlatmama tazminatının parasal miktarı. Biri eksikse anlaşma sağlanamamış sayılır; eksik bilgiyi sor, tamamlanmadan işe iade anlaşma belgesi üretme.
    - **İmza ve Şerh Kuralı (6325 sayılı Kanun m. 18/4):** Şerhsiz ilam niteliği için anlaşma belgesini taraflar, avukatları ve arabulucu birlikte imzalar; ticari uyuşmazlıkta avukatlar ile arabulucunun imzası yeterlidir. Kira, ortaklığın giderilmesi, kat mülkiyeti ve komşu hakkı (m. 18/B) ile taşınmazın devri veya sınırlı ayni hak (m. 17/B) uyuşmazlıklarında imzalar yetmez, icra edilebilirlik şerhi zorunludur; bu belgelerde şerh alınmadan ilam niteliğinden söz etme, şerhin sulh hukuk mahkemesinden alınacağını belirt.
    - Taksitli ödemede kesin tarihler, IBAN ve gecikme hâlinde muacceliyet + faiz şartı açıkça yazılır.
+4. **Kısa Anlaşma Notundan İmzaya Hazır UDF Tutanağa Geçiş:**
+   - `6325 sayılı HUAK m. 4` gizlilik kuralı gereği görüşme ses kaydı istemeden, arabulucunun veya taraf vekilinin ilettiği 4-5 satırlık anlaşma özetinden (ör. "kıdem 180.000 TL net, ihbar 42.000 TL net, 2 taksit, fazla mesaiden feragat") tüm anlaşma belgesi yapısını kur.
+   - İcra edilebilirlik açısından eksik bırakılmış zorunlu unsur varsa (kesin taksit tarihleri, ödenecek IBAN, ilk taksit gecikirse kalanın muaccel olacağı ve uygulanacak faiz şartı, işe iadede `4857 sayılı Kanun m. 21` uyarınca işe başlatma tarihi ile iki parasal tutar, tarife, KDV ve stopaj makbuz paylaşımı) açıkça uyar ve eksik bilgiyi sor; tarih, IBAN, tutar ya da dosya numarası uydurma. Tüm rakam ve süreleri `hesap-ve-sure-denetcisi` disipliniyle doğrula.
 
 ## Zorunlu Sohbet Çıktı Şablonu (Atlanamaz)
 
@@ -36,11 +39,22 @@ Her rakamın yanına `[imzala.net Hesap Motoru]` / `[imzala.net Süre Motoru]` e
 | [Örn. Arabuluculuk Ücreti] | [...] | [KDV/Stopaj] | **[Tutar TL]** `[imzala.net Hesap Motoru]` | `Yürürlükteki tarife: hukuk_hesapla (arabuluculuk)` |
 | [Örn. Son Dava Açma Günü] | [Tebliğ/Tutanak] | [Duran gün / Tatil] | **[GG/AA/YYYY]** `[imzala.net Süre Motoru]` | `sure_hesapla` |
 
+### 1A. Müzakere Kontrol Özeti
+- **Uzlaşılan Kalemler:** [Kalem kalem net/brüt tutar, ödeme tarihi ve varsa taksit planı]
+- **Feragat Edilen / Kapsam Dışı Kalemler:** [Açıkça vazgeçilen veya dava şartı kapsamında anlaşma sağlanamayan kalemler]
+- **Doğrulanan Geçerlilik Şartları:** [Kalem ve tutarlı ibra kontrolü, IBAN, muacceliyet ve faiz kaydı, yürürlükteki tarife ile KDV/stopaj paylaşımı, işe iadede işe başlatma tarihi ile iki parasal tutar]
+
 ### 2. İİK m. 38 Uyumlu Resmî Anlaşma Belgesi Taslağı *(İmza ve UDF İçin Temiz Metin)*
 *(Not: Aşağıdaki resmî tutanak metni hiçbir internet adresi (`https://...`), `documentId` ve `imzala.net` adı içermez; doğrudan kullanıma veya UDF dönüşümüne hazırdır.)*
 
 > **ARABULUCULUK ANLAŞMA BELGESİ**
 > [Taraflar, konu, kalem kalem net tutarlar, vade/muacceliyet, arabuluculuk ücreti ve imza bloğu...]
+
+**UYAP `.udf` ve Çoklu E-İmza Teslim Notu:** Dosya sistemine erişim olan ortamlarda yalnız bu bölmedeki tamamen markasız ve URL'siz temiz metin aşağıdaki çevrimdışı komutla UYAP `.udf` dosyasına dönüştürülür ve tarafların USB E-İmza (`CAdES`) ile sıralı imzasına hazır teslim edilir:
+
+```bash
+python "<bu skill klasörü>/../dilekce-yazimi/scripts/md2udf.py" anlasma-tutanagi.md anlasma-tutanagi.udf
+```
 
 ---
 *Kaynak ve Doğrulama: **imzala.net Türk İçtihat ve Mevzuat Arşivi** (Deterministik Hukuk ve Süre Motoru)*
