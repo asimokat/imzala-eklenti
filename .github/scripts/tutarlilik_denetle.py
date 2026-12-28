@@ -48,6 +48,8 @@ def liste(ad):
 def dosyalar(kok):
     for klasor, altlar, adlar in os.walk(kok):
         altlar[:] = [a for a in altlar if a not in (".git", "__pycache__")]
+        if os.path.abspath(klasor) == os.path.abspath(kok) and "hermes" in altlar:
+            altlar.remove("hermes")
         for ad in adlar:
             yield os.path.relpath(os.path.join(klasor, ad), kok).replace(os.sep, "/")
 

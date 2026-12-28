@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "imzala",
+  "version": "1.5.0",
+  "description": "Turkish legal research (15 hukuk-* skills) and tax/accounting (6 musavir-* skills) through two hosted imzala.net MCP servers operated by Kutahya Arabuluculuk Merkezi A.S. (Turkiye), plus one shared get-started skill. Skills activate only when the user names imzala or continues a task where they chose it. Sign in with `hermes mcp login imzala` and `hermes mcp login imzala-musavir` (OAuth 2.1 + PKCE). Client documents and payroll figures passed to tools go to mcp.imzala.net; deep research (`arastirma_baslat`) uses 10 monthly quota units, runs on US Google Gemini, and keeps the first 300 characters in a job record with no automatic deletion schedule.",
+  "author": {
+    "name": "Kütahya Arabuluculuk Merkezi Anonim Şirketi (imzala.net)",
+    "email": "imza@imzala.net",
+    "url": "https://imzala.net"
+  },
+  "homepage": "https://imzala.net/yapay-zeka",
+  "repository": "https://github.com/asimokat/imzala-eklenti",
+  "license": "MIT",
+  "keywords": [
+    "turkish-law",
+    "case-law",
+    "legislation",
+    "turkish-tax",
+    "accounting",
+    "smmm",
+    "ymm",
+    "imzala"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "imzala": {
+          "trust": "untrusted"
+        },
+        "imzala-musavir": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "imzala": {
+      "type": "streamable-http",
+      "url": "https://mcp.imzala.net/mcp"
+    },
+    "imzala-musavir": {
+      "type": "streamable-http",
+      "url": "https://mcp.imzala.net/musavir/mcp"
+    }
+  }
+}
