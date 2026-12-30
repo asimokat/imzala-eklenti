@@ -41,7 +41,7 @@ hermes mcp disable imzala-musavir
   - Records the **first 300 characters** of the question and returned citations in the job record. **No automatic deletion schedule** is currently defined for the deep-research job record or service logs; you may request deletion at `imza@imzala.net` (KVKK Art. 11).
   - In-memory buffers (report 30 min, question 2 hr) are not written to disk.
 - **Usage log & billing retention:** Search query text is not recorded in usage logs. Usage logs (account hash, tool name, duration, response size, short error/limit snippet) are purged after **90 days**. Paid-period daily quota counters and billing/cancellation/refund records are kept for **3 years** (Distance Contracts Regulation Art. 20). See [SECURITY.md](SECURITY.md) for full retention periods.
-- **Runtime tool set:** Both servers expose 27 tools (26 read-only, plus `arastirma_baslat`) at runtime; the tool schemas and server behavior are served remotely and are not covered by the pinned Git commit SHA.
+- **Runtime tool set:** Both servers expose 28 tools (27 read-only, plus `arastirma_baslat`) at runtime; the tool schemas and server behavior are served remotely and are not covered by the pinned Git commit SHA.
 - **Professional notice:** Outputs are sourced reference material for review by a licensed lawyer or CPA (Law No. 3568). Not legal advice, not tax advice, and not a substitute for accounting software.
 
 ## Skill Groups (22 Skills)
@@ -50,11 +50,11 @@ hermes mcp disable imzala-musavir
 - **Legal (`hukuk-*`, 15 skills, `imzala` server):** `hukuk-aile-ve-miras`, `hukuk-arabuluculuk-iscilik`, `hukuk-atif-denetimi`, `hukuk-buro-profili`, `hukuk-ceza-ve-infaz`, `hukuk-dilekce-yazimi`, `hukuk-icra-ve-iflas`, `hukuk-ictihat-arastirma`, `hukuk-idare-ve-vergi-davasi`, `hukuk-kvkk-uyum`, `hukuk-marka-patent-fshhm`, `hukuk-sirketler-ve-birlesme`, `hukuk-sozlesme-inceleme`, `hukuk-sure-ve-hesaplama`, `hukuk-tuketici-ve-sigorta`
 - **Tax & Accounting (`musavir-*`, 6 skills, `imzala-musavir` server):** `musavir-bordro-sgk-tesvik`, `musavir-fis-fatura-mutabakat-anomali`, `musavir-ozelge-denetim-izaha-davet`, `musavir-portal-ve-e-donusum-akislari`, `musavir-vergi-mevzuati-ve-resmi-gazete-takibi`, `musavir-vergi-takvimi-nakit-akisi`
 
-## Remote Tools (27 Tools per Endpoint, Served at Runtime)
+## Remote Tools (28 Tools per Endpoint, Served at Runtime)
 
-Tool descriptions and parameters are in Turkish. Twenty-six are read-only; `arastirma_baslat` starts a job and uses 10 monthly quota units.
+Tool descriptions and parameters are in Turkish. Twenty-seven are read-only; `arastirma_baslat` starts a job and uses 10 monthly quota units.
 
-`ictihat_ara`, `ictihat_semantik`, `karar_getir`, `kunye_dogrula`, `alinti_dogrula`, `metinden_atif_denetle`, `karar_atiflari`, `benzer_kararlar`, `mevzuat_ara`, `mevzuat_icinde_ara`, `mevzuat_getir`, `madde_haritasi`, `sure_hesapla`, `hukuk_hesapla`, `kurum_karari_ara`, `aym_ara`, `aihm_ara`, `doktrin_ara`, `resmi_gazete_ara`, `turkpatent_bulten_ara`, `mal_hizmet_turkcesi`, `hukuk_gundemi`, `veri_getir`, `hukuk_rehberi`, `abonelik_karti`, `arastirma_baslat`, `arastirma_sonuc`.
+`ictihat_ara`, `ictihat_semantik`, `karar_getir`, `kunye_dogrula`, `alinti_dogrula`, `metinden_atif_denetle`, `karar_atiflari`, `benzer_kararlar`, `mevzuat_ara`, `mevzuat_icinde_ara`, `mevzuat_getir`, `madde_haritasi`, `sure_hesapla`, `hukuk_hesapla`, `kurum_karari_ara`, `aym_ara`, `aihm_ara`, `doktrin_ara`, `resmi_gazete_ara`, `turkpatent_bulten_ara`, `turkpatent_bulten_tarama`, `mal_hizmet_turkcesi`, `hukuk_gundemi`, `veri_getir`, `hukuk_rehberi`, `abonelik_karti`, `arastirma_baslat`, `arastirma_sonuc`.
 
 ## Türkçe Özet
 

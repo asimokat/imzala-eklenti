@@ -19,7 +19,7 @@ Arşivde **11,7 milyon** Türk yargı ve düzenleyici kurul kararı, madde madde
 | `.antigravity-plugin/plugin.json`, `mcp_config.json` | **Google Antigravity** yerel eklenti manifesti, 128×128 logo ve MCP bağlantısı. |
 | `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc` | **Cursor Marketplace** yerel eklenti manifesti ve her zaman açık `.mdc` çalışma kuralları. |
 | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | **OpenAI Codex CLI** yerel eklenti ve pazar kataloğu tanımı. |
-| `plugin.json`, `mcp.json`, `gemini-extension.json`, `smithery.yaml` | **Agent Plugins / Kiro / Copilot CLI**, **Gemini CLI / Qwen Code** ve **Smithery** tanımları (`https://mcp.imzala.net/mcp`, 27 alet). |
+| `plugin.json`, `mcp.json`, `gemini-extension.json`, `smithery.yaml` | **Agent Plugins / Kiro / Copilot CLI**, **Gemini CLI / Qwen Code** ve **Smithery** tanımları (`https://mcp.imzala.net/mcp`, 28 alet). |
 | `dev.kiro/INSTRUCTIONS.md`, `kimi.plugin.json`, `.kimi-plugin/locales/` | **Kiro** çalışma yönergeleri ve **Kimi** eklenti manifesti (Türkçe ve İngilizce). |
 | `skills/` (**17 beceri**) | `get-started`, `turk-hukuku-once-imzala` (genel kural) + 15 Türk hukuku uzmanlık alanı, `sozlesme-inceleme/scripts/docx_redline.py` çevrimdışı Word **Değişiklikleri İzle (`.docx` Track Changes + yorum balonu)** üreticisi ve `dilekce-yazimi/scripts/md2udf.py` çevrimdışı UYAP `.udf` dönüştürücüsü. |
 | `agents/` (**8 uzman alt-ajan**) | `kunye-denetcisi`, `ictihat-arastirmacisi`, `sozlesme-denetcisi`, `hesap-ve-sure-denetcisi`, `karsi-taraf-vekili`, `bulten-ve-marka-denetcisi`, `kvkk-ve-kurul-denetcisi` ve `sirket-ve-veri-odasi-denetcisi` (salt okunur izole araştırma ve çekişmeli denetim). |
@@ -104,12 +104,12 @@ Sorular ve sorun bildirimi için: [imzala.net/yardim](https://imzala.net/yardim)
 
 ## English
 
-This multi-format plugin connects AI coding and legal assistants to the **imzala.net** Turkish case-law, legislation, contract-review, and litigation archive, updated daily, through a remote MCP server at `https://mcp.imzala.net/mcp` (27 tools; nothing is written to the archive). The same repository ships native manifests side by side for **Google Antigravity** (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, 8 `agents/`), **Cursor** (`.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc`), **OpenAI Codex** (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), **Agent Plugins / Kiro / Copilot CLI** (`plugin.json`, `mcp.json`), **Gemini CLI / Qwen Code** (`gemini-extension.json`), and **DeepSeek Harness** (`deepseek-harness/`). It bundles **17 Turkish legal skills** (including contract Red/Yellow/Green triage, M&A/corporate, KVKK privacy, mandatory mediation & labor calculations, enforcement, criminal sentence execution, family/inheritance, administrative/tax, consumer/actuarial insurance, IP/TÜRKPATENT, bulk citation & dissenting-opinion verification, and a standard-library Python UYAP `.udf` converter) plus **8 read-only specialist subagents**.
+This multi-format plugin connects AI coding and legal assistants to the **imzala.net** Turkish case-law, legislation, contract-review, and litigation archive, updated daily, through a remote MCP server at `https://mcp.imzala.net/mcp` (28 tools; nothing is written to the archive). The same repository ships native manifests side by side for **Google Antigravity** (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, 8 `agents/`), **Cursor** (`.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala.mdc`), **OpenAI Codex** (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), **Agent Plugins / Kiro / Copilot CLI** (`plugin.json`, `mcp.json`), **Gemini CLI / Qwen Code** (`gemini-extension.json`), and **DeepSeek Harness** (`deepseek-harness/`). It bundles **17 Turkish legal skills** (including contract Red/Yellow/Green triage, M&A/corporate, KVKK privacy, mandatory mediation & labor calculations, enforcement, criminal sentence execution, family/inheritance, administrative/tax, consumer/actuarial insurance, IP/TÜRKPATENT, bulk citation & dissenting-opinion verification, and a standard-library Python UYAP `.udf` converter) plus **8 read-only specialist subagents**.
 
 <!-- Bu bölüm asimokat/imzala-claude-eklenti README'sindeki İngilizce bölümle aynıdır; ikisi birlikte güncellenir. -->
 ### Tools
 
-The server exposes 27 tools. Twenty-six are read-only (`readOnlyHint: true`). `arastirma_baslat` is not read-only: each call starts a deep-research job and uses 10 units of the account's monthly quota. It deletes or changes nothing, and no tool writes to the archive. Tool descriptions and parameters are in Turkish.
+The server exposes 28 tools. Twenty-seven are read-only (`readOnlyHint: true`). `arastirma_baslat` is not read-only: each call starts a deep-research job and uses 10 units of the account's monthly quota. It deletes or changes nothing, and no tool writes to the archive. Tool descriptions and parameters are in Turkish.
 
 | Tool | What it does | Read-only |
 |---|---|---|
@@ -133,6 +133,7 @@ The server exposes 27 tools. Twenty-six are read-only (`readOnlyHint: true`). `a
 | `doktrin_ara` | Searches 98,651 theses and law-journal articles. Returns title, citation, abstract and link for copyrighted works (`FSEK Art. 35`), and enables full-text access via `karar_getir` for verified open-access (`CC BY` / `CC0`) articles. | yes |
 | `resmi_gazete_ara` | Full-text search of the Official Gazette of the Republic of Türkiye from 27 June 2000 onward: more than 110,000 documents, including notices. | yes |
 | `turkpatent_bulten_ara` | Searches the official bulletins of the Turkish Patent and Trademark Office (`TÜRKPATENT`): Trademark, Design, Patent/Utility Model, Geographical Indication, and Public Notification bulletins, returning publication dates, statutory objection deadlines under Industrial Property Code No. 6769 (`SMK`), full-text matches, and official PDF links. | yes |
+| `turkpatent_bulten_tarama` | Collides a trademark portfolio (`markalar`) or registered owner/attorney portfolio (`sahip`, `vekil`) against official `TÜRKPATENT` Trademark (`SMK Art. 18/1`), Geographical Indication (`SMK Art. 40/2`), and Design (`SMK Art. 67/2`) bulletins with 6-criteria confusion scoring, `SMK Art. 19/2` five-year proof-of-use flags, registry encumbrance warnings, verified Court of Cassation 11th Civil Chamber precedents, and an interactive Excel card. | yes |
 | `mal_hizmet_turkcesi` | Returns accepted Turkish wording and Nice class numbers for goods and services terms from WIPO's Madrid Goods & Services Manager (MGS), for trademark applications and limitations. | yes |
 | `hukuk_gundemi` | Legislative agenda: bills before the Turkish Parliament with their status, recent amendments published in the Official Gazette and legal-press headlines, each in the source's own words. | yes |
 | `veri_getir` | Official figures used in legal calculations: the central bank's advance and rediscount interest rates, price indices (consumer, producer, construction and services), exchange rates for 43 currencies, tax calendar, VAT rates, public late-payment/deferral rate history, 22 official statutory threshold/rate tables (`cetvel`: severance cap, minimum wage, social security bases, administrative fines, revaluation rate, etc.), and TÜRKPATENT bulletin deadlines, with the source named. | yes |
@@ -143,7 +144,7 @@ The server exposes 27 tools. Twenty-six are read-only (`readOnlyHint: true`). `a
 
 ### Connecting from any MCP client
 
-- Endpoint: `https://mcp.imzala.net/mcp` (full 27-tool archive, OAuth 2.1 / Bearer key)
+- Endpoint: `https://mcp.imzala.net/mcp` (full 28-tool archive, OAuth 2.1 / Bearer key)
 - Zero-auth public calculator endpoint: `https://mcp.imzala.net/hesaplama` (exposes `sure_hesapla` and 19-mode `hukuk_hesapla` with no sign-in required)
 - Transport: Streamable HTTP
 - Authorization: OAuth 2.1 with sign-in by e-mail code, or a personal API key sent as a Bearer token

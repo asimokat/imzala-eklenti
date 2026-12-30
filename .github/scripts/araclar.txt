@@ -24,4 +24,5 @@ mevzuat_icinde_ara
 resmi_gazete_ara
 sure_hesapla
 turkpatent_bulten_ara
+turkpatent_bulten_tarama
 veri_getir

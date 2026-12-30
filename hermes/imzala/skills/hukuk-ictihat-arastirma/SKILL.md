@@ -7,7 +7,7 @@ description: "Yalnızca kullanıcı açıkça imzala adını verdiğinde veya im
 
 > **İşletici ve Kapsam:** imzala.net, **Kütahya Arabuluculuk Merkezi Anonim Şirketi** (Kütahya, Türkiye; `imza@imzala.net`) tarafından işletilir. Bu beceri yalnızca kullanıcı açıkça **imzala** (veya ilgili grubu) seçtiğinde ya da devam eden bir imzala görevinde çalışır; genel web aramalarını kısıtlamaz. Çıktılar meslek mensubu incelemesi içindir.
 
-Bu skill, `imzala` bağlayıcısının 27 aletiyle Türk hukukunda kaynağı doğrulanmış araştırma yöntemini düzenler. Bağlayıcı bağlı değilse ezberden karar veya madde yazma; kullanıcıdan imzala.net bağlantısını kurmasını iste (`hermes mcp login imzala` ile OAuth girişi yapılır; sohbette API anahtarı veya şifre istenmez).
+Bu skill, `imzala` bağlayıcısının 28 aletiyle Türk hukukunda kaynağı doğrulanmış araştırma yöntemini düzenler. Bağlayıcı bağlı değilse ezberden karar veya madde yazma; kullanıcıdan imzala.net bağlantısını kurmasını iste (`hermes mcp login imzala` ile OAuth girişi yapılır; sohbette API anahtarı veya şifre istenmez).
 
 ## Çalışma düzeni
 

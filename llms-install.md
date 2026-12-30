@@ -2,7 +2,7 @@
 
 `imzala.net` (`imzala: Hukuk, Karar & Kanun`) is a hosted remote MCP server and 17-skill practice-area suite for Turkish law (11.7M court & regulatory board decisions, statutes, contract triage, KVKK, mediation, 19-mode deterministic calculators, and UYAP `.udf` drafting). Nothing needs to be built or started locally.
 
-- **Endpoint:** `https://mcp.imzala.net/mcp` (27 tools; plus zero-auth calculator endpoint `https://mcp.imzala.net/hesaplama`)
+- **Endpoint:** `https://mcp.imzala.net/mcp` (28 tools; plus zero-auth calculator endpoint `https://mcp.imzala.net/hesaplama`)
 - **Transport:** Streamable HTTP
 - **Authorization:** OAuth 2.1 + PKCE (`S256`, Dynamic Client Registration & CIMD — browser sign-in by 6-digit e-mail code with automatic 14-day trial), or personal API key (`Authorization: Bearer imz_...` from `https://mcp.imzala.net/anahtar`).
 

@@ -1,5 +1,10 @@
 # Sürüm notları
 
+## 1.4.1 (30.12.2026)
+
+- **Yeni araç `turkpatent_bulten_tarama` (28 MCP aracı):** müvekkil marka listesini (`markalar`) veya sicilde kayıtlı sahip unvanı / vekil adını (`sahip` veya `vekil`) güncel ya da seçili Resmî Marka (`SMK m. 18/1`, 2 ay), Coğrafi İşaret (`SMK m. 40/2`, 3 ay) ve Tasarım (`SMK m. 67/2`, 3 ay) bültenleriyle 6 kriterde (yazılış, optik görsel ikiz harf, Türkçe/yabancı fonetik, zayıf ek soyma, yabancı dil kavramsal karşılık, Nice/Locarno sınıf geçişkenliği ve 11. HD `2022/1362 E.` Sınıf 35 alt sektör freni) çarpıştırır; `SMK m. 19/2` beş yıllık ciddi kullanım ispatı def'i riskini, sicil işlem uyarılarını (haciz, tedbir, konkordato, sınırlandırma), doğrulanmış Yargıtay 11. HD emsallerini ve indirilebilir Excel kartını döndürür.
+- **Kural ve belge eşitlemesi:** `araclar.txt`, manifest dosyaları, `README.md`, `rules/imzala.mdc`, `deepseek-harness/AGENTS.md`, `dev.kiro/INSTRUCTIONS.md`, `bulten-ve-marka-denetcisi` alt ajanı ve `marka-patent-fshhm` becerisi 28 araca eşitlendi.
+
 ## 1.4.0 (23.12.2026)
 
 - **Yeni beceri `turk-hukuku-once-imzala`:** kısa ya da genel her Türk hukuku sorusunda ezbere cevap yerine önce arşive, mevzuata ve hesap motoruna baktırır. Paketteki beceri sayısı 17 oldu.
